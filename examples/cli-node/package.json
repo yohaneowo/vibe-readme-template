@@ -1,0 +1,16 @@
+{
+  "name": "tally-cli",
+  "version": "0.1.0",
+  "description": "Count lines, words and characters in text files.",
+  "type": "module",
+  "bin": {
+    "tally": "tally.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
