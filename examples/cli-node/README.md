@@ -42,8 +42,8 @@ You should see:
 Paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
-Clone https://github.com/yohaneowo/vibe-readme-template and set it up. Run the Quickstart
-in examples/cli-node/README.md and show me the output of `npm test`.
+Clone https://github.com/yohaneowo/vibe-readme-template and set it up. If the repo has an AGENTS.md, read it first.
+Then run the Quickstart in examples/cli-node/README.md and show me the output of `npm test`.
 ```
 
 ## Usage

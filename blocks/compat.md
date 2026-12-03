@@ -23,9 +23,13 @@ Each source is the CI workflow or manifest that declares the value.
 <!-- block:compat · OS by runtime -->
 ## Compatibility
 
-| OS | {{runtime_1}} | {{runtime_2}} |
-| --- | --- | --- |
-| {{os_1}} | {{cell_1_1}} | {{cell_1_2}} |
-| {{os_2}} | {{cell_2_1}} | {{cell_2_2}} |
-<!-- slot: cells read "configured in CI" or "not in CI", copied from the CI matrix. -->
+- {{os_1}}: {{runtime_1}} {{versions_1}}, from `{{source_file_1}}`
+- {{os_2}}: {{runtime_2}} {{versions_2}}, from `{{source_file_2}}`
+
+The test matrix is in [`{{ci_workflow_file}}`][compat-ci].
+<!-- slot: one line per supported OS, at most 6. Each line summarises a range of runtime versions and names the CI workflow or manifest that declares it. Do not copy the CI matrix cell by cell. -->
+
+[compat-ci]: .github/workflows/{{ci_workflow_file}}
 ````
+
+The full matrix stays in the CI workflow, linked from the last line.

@@ -1,4 +1,4 @@
-<!-- README.core.md v0.2 · project track. Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each block you use; delete the markers of blocks you do not use. -->
+<!-- README.core.md v0.1 · project track. Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each block you use; delete the markers of blocks you do not use. -->
 <!-- Caps, mirrored from blocks/INDEX.md (the normative source): 4 badges · 1 hero image · 3 optional blocks · 180 lines after assembly. -->
 
 <div align="center">
@@ -53,10 +53,9 @@ You should see:
 Paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
-Clone {{repo_url}} and set it up. Read AGENTS.md first, then run the Quickstart
-in README.md and show me the output of `{{verify_command}}`.
+Clone {{repo_url}} and set it up. If the repo has an AGENTS.md, read it first.
+Then run the Quickstart in README.md and show me the output of `{{verify_command}}`.
 ```
-<!-- slot: drop "Read AGENTS.md first, then" when the repo has no AGENTS.md. -->
 
 ## Usage
 

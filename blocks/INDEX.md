@@ -1,4 +1,4 @@
-# Block catalog v0.2
+# Block catalog v0.1
 
 This file is the catalog and the normative source for "include when" conditions and caps.
 `templates/README.core.md`, `agent/COMPOSE.md` and `scripts/check.mjs` repeat some of these numbers; they mirror this file,
@@ -31,15 +31,15 @@ Block files under `blocks/` hold snippets and nothing else.
 | id | Kind | Problem it solves | Include when (evidence) | Cap |
 | --- | --- | --- | --- | --- |
 | hero | hook | Identity in 5 seconds. Variants: text-only (the core default), centered logo with light/dark `<picture>`, wide banner | Logo or banner variant only if that image file exists | 1 image, rendered height <= 200 px; 1 sentence; <= 4 nav links |
-| badges | hook | Health at a glance. Variants: the core default, library, app/service, research | Each badge needs a live source: a workflow file, a published package, a LICENSE file | <= 4 (profile: <= 6); one row; one style; no static or vanity badges |
+| badges | hook | Health at a glance. Variants: the core default, library, app/service, research | Each badge needs a live source: a workflow file, a published package, a LICENSE file | <= 4 (profile: <= 6, checked by reading, not by `scripts/check.mjs`); one row; one style; no static or vanity badges |
 | quickstart | hook | First success for a person and for an agent. Variants: the core default, single command, per-package-manager `<details>`, Docker, MCP config / agent prompt | MCP or CLI variant only if the repo ships that entry point | <= 3 commands on the human path; 1 visible variant plus <= 2 collapsed |
 | demo | optional | Proof of life. Variants: single image, light/dark pair, one image plus a grid in `<details>`, terminal capture | A screenshot, GIF or recording exists in the repo | 1 visible; <= 3 more inside one `<details>`; GIF <= 5 MB |
 | features | optional | Scannable capability and maturity table | >= 4 distinct capabilities, or capabilities at different maturity levels | <= 7 rows, <= 3 columns; status is Stable, Beta or Planned; <= 2 Planned rows, each linked to an issue |
 | architecture | optional | How the parts fit: one stack line plus one Mermaid diagram or directory map | >= 3 runtime components or packages visible in manifests | 1 diagram, <= 12 nodes; stack <= 6 items as text, not badges |
-| compat | optional | What is supported: OS, runtime versions, platforms | The CI matrix or manifest declares more than one target | <= 6 rows; values copied from CI or the manifest |
+| compat | optional | What is supported: OS, runtime versions, platforms | The CI matrix or manifest declares more than one target | <= 6 rows or lines; values from CI or the manifest, each with its source; a summary, not the CI matrix cell by cell |
 | callouts | optional | One thing the reader must not miss (preview status, breaking change, security note) and collapsed FAQ | A fact with a source needs to interrupt the reader | <= 2 alerts, never adjacent, never inside another element; <= 3 `<details>` |
 | credits | optional | Contributors, acknowledgments, sponsors, citation | >= 3 contributors, a CITATION.cff, a funding file, or upstream work the project builds on | <= 5 acknowledgments, each with a reason; contributors shown as a link, not a hand-written table |
-| profile | profile | Profile-track pack: intro, current focus, project cards as a table, contact pills | Only when composing PROFILE.core.md | Whole profile <= 60 lines; no live stat widgets in v0.2 |
+| profile | profile | Profile-track pack: intro, current focus, project cards as a table, contact pills | Only when composing PROFILE.core.md | Whole profile <= 60 lines, checked by reading, not by `scripts/check.mjs`; no live stat widgets in v0.1 |
 
 `scripts/check.mjs` fails when a row here has no block file or a block file has no row here, and when the optional ids
 in this table differ from the ones it counts against the cap in rule 2.

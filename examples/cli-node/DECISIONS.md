@@ -1,6 +1,8 @@
 # How README.md was composed
 
-Composed by following `agent/COMPOSE.md` v0.2 and `templates/README.core.md` v0.2 with KIT set to the repository root (`../..`).
+Composed by following `agent/COMPOSE.md` v0.1 and `templates/README.core.md` v0.1 with KIT set to the repository root (`../..`).
+The result was written to README.draft.md, checked with `node ../../scripts/check.mjs --readme README.draft.md`
+(observed: `check: 1 file read, 0 failures`), and then moved to README.md with `mv README.draft.md README.md`.
 The repository is this directory. Files above it that apply here are named with `../../`.
 
 ## FACTS
@@ -31,7 +33,7 @@ The repository is this directory. Files above it that apply here are named with 
 | --- | --- | --- |
 | hero | in, core default (text-only) | No logo or banner file |
 | badges | in, core default with the Version line deleted | check.yml runs this directory's tests; ../../LICENSE exists. No package-publishing source, so no version badge |
-| quickstart | in, core default (README.core.md v0.2) | One run command; no MCP server or Docker file |
+| quickstart | in, core default (README.core.md v0.1) | One run command; no MCP server or Docker file |
 | demo | out | No screenshot, GIF or recording file |
 | features | out | Four capabilities meet the condition, but the table would repeat "What it does" line for line |
 | architecture | out | One runtime component |

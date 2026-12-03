@@ -17,8 +17,8 @@
 
 - [`templates/README.core.md`][core]: a project README skeleton with double-brace slots, instruction comments and block markers.
 - [`blocks/INDEX.md`][catalog]: a catalog of 10 blocks, each with the evidence it needs and its caps; snippets sit in one file per block.
-- [`agent/COMPOSE.md`][compose]: a 45-line contract a coding agent follows to inspect a repository, list facts with sources, pick blocks and fill the template.
-- [`scripts/check.mjs`][check]: a Node script with no dependencies that fails on leftover slots, broken reference links, missing relative targets, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words.
+- [`agent/COMPOSE.md`][compose]: a 45-line contract a coding agent follows to inspect a repository, list facts with sources, pick blocks and fill the template into README.draft.md.
+- [`scripts/check.mjs`][check]: a Node script with no dependencies that checks project-track READMEs and fails on leftover slots, broken reference links, missing relative targets, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words.
 - [`templates/PROFILE.core.md`][profile-core] and [`blocks/profile.md`][profile-pack]: the same conventions for a GitHub profile README.
 
 ## Quickstart
@@ -42,15 +42,17 @@ Your existing README.md stays untouched. Fill every double-brace slot in README.
 Replace `COMMIT` with a tag or commit SHA of this repository that you have read, then paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
-Write README.md for this repository by following the contract at
+Write README.draft.md in the root of this repository by following the contract at
 https://raw.githubusercontent.com/yohaneowo/vibe-readme-template/COMMIT/agent/COMPOSE.md
 with KIT = https://raw.githubusercontent.com/yohaneowo/vibe-readme-template/COMMIT
-Do not run any command until I allow it. Show me the FACTS list and the decision table.
+Do not modify README.md. Do not run any command until I allow it. Show me the FACTS list and the decision table.
 ```
+
+The agent writes README.draft.md and leaves README.md as it is. To check the draft, clone the kit next to your project as in the first command above.
 
 ## Usage
 
-Check the draft from your project directory. Replace README.md with it only after the check reports 0 failures:
+Check the draft from your project directory, whether you or an agent wrote it. Replace README.md with it only after the check reports 0 failures:
 
 ```console
 $ node ../vibe-readme-template/scripts/check.mjs --readme README.draft.md
@@ -60,6 +62,7 @@ $ mv README.draft.md README.md
 
 With no arguments, the script checks the kit it belongs to: the line caps of the two templates and the contract, the catalog and block files,
 CLAUDE.md, the root README.md and `examples/*/README.md`. Other README files in this repository are not read.
+The script checks project-track READMEs only. For a profile README, check the caps in the `profile` and `badges` rows of the catalog by reading.
 Two composed examples, each with its FACTS list and decision table: [`examples/`][examples]
 
 <!-- block:callouts · preview -->
@@ -70,7 +73,7 @@ Two composed examples, each with its FACTS list and decision table: [`examples/`
 
 - The centered hero relies on `align` and `width` surviving GitHub's sanitiser, and the HTML image snippets on relative paths in `src` and `srcset` being rewritten. GitHub documents neither. If `align` is dropped, the hero renders left-aligned. Light/dark `<picture>` switching is documented. Details are in [docs/RENDERING.md][rendering].
 - Rendering outside github.com, for example on package registries or in editors, is not tested.
-- The caps (4 badges, 3 optional blocks, 180 lines) are defaults chosen by judgement. `scripts/check.mjs` enforces them only for the files it reads.
+- The caps (4 badges, 3 optional blocks, 180 lines) are defaults chosen by judgement. `scripts/check.mjs` enforces them only for the files it reads, and only the project-track caps: on a profile README it applies the project caps (4 badges, 180 lines) instead of the profile caps (6 badges, 60 lines).
 - An agent chooses blocks by reading prose conditions in the catalog. A person should read its decision table before accepting the README.
 - A README may repeat up to three quickstart commands from AGENTS.md. The check does not compare such copies, and it does not confirm that a command exists in a manifest. This README repeats none: its commands are for adopting the kit, and AGENTS.md holds the commands for changing it.
 - Capturing command output means running the target repository's code; allow it only for code you trust. Load the kit by a pinned tag or commit, not a branch. The listed-word check covers English only.

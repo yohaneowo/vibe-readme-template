@@ -1,17 +1,29 @@
 // Regression tests for scripts/check.mjs. Run: node --test scripts/check.test.mjs
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const CHECK = resolve(dirname(fileURLToPath(import.meta.url)), 'check.mjs');
+const ROOT = resolve(dirname(CHECK), '..');
+
+// Every temporary directory a test creates is removed when the file's tests finish.
+const tempDirs = [];
+function tempDir() {
+  const dir = mkdtempSync(join(tmpdir(), 'readme-check-'));
+  tempDirs.push(dir);
+  return dir;
+}
+after(() => {
+  for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true });
+});
 
 // Write README.md (and any extra files) into a new temporary directory, check it from there.
 function check(readme, extra = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'readme-check-'));
+  const dir = tempDir();
   writeFileSync(join(dir, 'README.md'), readme);
   for (const [name, content] of Object.entries(extra)) writeFileSync(join(dir, name), content);
   const r = spawnSync(process.execPath, [CHECK, '--readme', 'README.md'], { cwd: dir, encoding: 'utf8' });
@@ -75,4 +87,50 @@ test('three optional block markers pass', () => {
   const ids = ['features', 'compat', 'callouts'];
   const r = check(ids.map((id) => `<!-- block:${id} · x -->\ntext`).join('\n') + '\n');
   assert.equal(r.status, 0, r.out);
+});
+
+// Copy the repository (without .git) into a temporary directory, apply edits, run the copied script there.
+function checkRepoCopy(edits) {
+  const dir = tempDir();
+  cpSync(ROOT, dir, { recursive: true, filter: (src) => !/[\\/](\.git|node_modules)$/.test(src) });
+  for (const [name, edit] of Object.entries(edits)) {
+    const file = join(dir, name);
+    if (edit.create !== undefined) writeFileSync(file, edit.create);
+    else {
+      const before = readFileSync(file, 'utf8');
+      const after = before.replace(edit.from, edit.to);
+      assert.notEqual(after, before, `edit did not apply to ${name}`);
+      writeFileSync(file, after);
+    }
+  }
+  const r = spawnSync(process.execPath, [join(dir, 'scripts', 'check.mjs')], { cwd: dir, encoding: 'utf8' });
+  return { status: r.status, out: r.stdout, err: r.stderr };
+}
+
+test('a copy of the repository passes before any edit', () => {
+  const r = checkRepoCopy({});
+  assert.equal(r.status, 0, r.out);
+});
+
+test('a hero image cap in the core header that differs from the script fails', () => {
+  const r = checkRepoCopy({ 'templates/README.core.md': { from: '· 1 hero image ·', to: '· 99 hero image ·' } });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^templates\/README\.core\.md:2: hero image cap is 99 here but 1 in scripts\/check\.mjs$/m);
+});
+
+test('a hero image cap in the catalog that differs from the script fails', () => {
+  const r = checkRepoCopy({ 'blocks/INDEX.md': { from: '| 1 image, rendered height', to: '| 2 image, rendered height' } });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^blocks\/INDEX\.md:\d+: hero image cap is 2 here but 1 in scripts\/check\.mjs$/m);
+});
+
+test('an optional block id the script does not know fails', () => {
+  const row = '| glossary | optional | Terms | A glossary file exists | <= 10 rows |\n';
+  const snippet = ['# glossary', '', '## variant: list', '', '````markdown', '<!-- block:glossary · list -->', '- term', '````', ''];
+  const r = checkRepoCopy({
+    'blocks/INDEX.md': { from: /^(\| credits \|.*\n)/m, to: `$1${row}` },
+    'blocks/glossary.md': { create: snippet.join('\n') },
+  });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^blocks\/INDEX\.md:1: optional ids in the catalog \(.*glossary.*\) differ from OPTIONAL_IDS in scripts\/check\.mjs$/m);
 });

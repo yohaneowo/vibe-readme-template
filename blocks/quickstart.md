@@ -13,7 +13,8 @@ Requires {{runtime_and_version}}.
 Paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
-Clone {{repo_url}}, run `{{run_command}}` and show me the output.
+Clone {{repo_url}}. If the repo has an AGENTS.md, read it first.
+Then run `{{run_command}}` and show me the output.
 ```
 ````
 
@@ -42,8 +43,8 @@ Requires {{runtime_and_version}}.
 Paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
-Clone {{repo_url}} and set it up. Read AGENTS.md first, then run the Quickstart
-in README.md and show me the output of `{{verify_command}}`.
+Clone {{repo_url}} and set it up. If the repo has an AGENTS.md, read it first.
+Then run the Quickstart in README.md and show me the output of `{{verify_command}}`.
 ```
 ````
 

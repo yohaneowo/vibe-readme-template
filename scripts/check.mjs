@@ -5,6 +5,9 @@
 //   node scripts/check.mjs --readme <path> ...  check only the given README files
 //   --allow "<phrase>"                          allow a proper name that contains a listed word (--readme mode)
 //
+// --readme checks project-track READMEs only. A profile README has its own caps in blocks/INDEX.md
+// (rows "badges" and "profile"); check those by reading, because this script applies the project caps.
+//
 // Prints one line per failure as "file:line: message" and exits 1 if there is any failure.
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -19,6 +22,7 @@ const CAPS = {
   profileCoreLines: 40,
   readmeLines: 180,
   badges: 4,
+  heroImages: 1,
   optionalBlocks: 3,
   variantsPerBlock: 4,
   notesPerVariant: 3,
@@ -343,11 +347,13 @@ function checkRepo() {
   // Caps repeated outside the catalog mirror scripts/check.mjs, which mirrors the catalog.
   const core = p('templates', 'README.core.md');
   checkMirror(core, /(\d+) badges/, CAPS.badges, 'badge');
+  checkMirror(core, /(\d+) hero images?\b/, CAPS.heroImages, 'hero image');
   checkMirror(core, /(\d+) optional blocks/, CAPS.optionalBlocks, 'optional block');
   checkMirror(core, /(\d+) lines after assembly/, CAPS.readmeLines, 'README line');
   checkMirror(index, /Optional blocks: at most (\d+) per README/, CAPS.optionalBlocks, 'optional block');
   checkMirror(index, /README is at most (\d+) lines/, CAPS.readmeLines, 'README line');
   checkMirror(index, /^\| badges \|.*\| <= (\d+) \(profile/, CAPS.badges, 'badge');
+  checkMirror(index, /^\| hero \|.*\| (\d+) images?, rendered height/, CAPS.heroImages, 'hero image');
   checkMirror(p('agent', 'COMPOSE.md'), /Optional blocks: at most (\d+)/, CAPS.optionalBlocks, 'optional block');
   for (const f of files) {
     const id = f.replace(/\.md$/, '');

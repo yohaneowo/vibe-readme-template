@@ -12,7 +12,7 @@ node --test scripts/check.test.mjs
 ```
 
 Run all four from the repository root before you commit; each example runs in its own subshell. CI runs the same commands from `.github/workflows/check.yml`.
-`node scripts/check.mjs --readme <path>` checks a single README outside this repository.
+`node scripts/check.mjs --readme <path>` checks a single project-track README outside this repository; profile READMEs are checked by reading.
 
 ## Which file owns what
 
