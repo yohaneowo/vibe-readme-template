@@ -18,13 +18,13 @@
 - [`templates/README.core.md`][core]: a project README skeleton with double-brace slots, instruction comments and block markers.
 - [`blocks/INDEX.md`][catalog]: a catalog of 10 blocks, each with the evidence it needs and its caps; snippets sit in one file per block.
 - [`agent/COMPOSE.md`][compose]: a 45-line contract a coding agent follows to inspect a repository, list facts with sources, pick blocks and fill the template into README.draft.md.
-- [`scripts/check.mjs`][check]: a Node script with no dependencies that checks project-track READMEs and fails on leftover slots, undefined or unused reference links, relative links to files that do not exist, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words.
+- [`scripts/check.mjs`][check]: an optional Node.js script with no dependencies that checks project-track READMEs and fails on leftover slots, undefined or unused reference links, relative links to files that do not exist, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words.
 - [`templates/PROFILE.core.md`][profile-core] and [`blocks/profile.md`][profile-pack]: the same conventions for a GitHub profile README.
 
 ## Quickstart
 
 <!-- block:quickstart · the core text down to the next heading is the default variant. A blocks/quickstart.md variant replaces everything from this marker to the next heading. -->
-Requires Git, and Node.js to run the check. CI runs the check on Node.js 22.
+Requires Git to clone the kit. The template, the blocks and the contract are Markdown files and need nothing installed.
 
 **Run it yourself**
 
@@ -48,17 +48,20 @@ with KIT = https://raw.githubusercontent.com/yohaneowo/vibe-readme-template/COMM
 Do not modify README.md. Do not run any command until I allow it. Show me the FACTS list and the decision table.
 ```
 
-The agent writes README.draft.md and leaves README.md as it is. To check the draft, clone the kit next to your project as in the first command above.
+The agent writes README.draft.md and leaves README.md as it is. To check the draft with the script under Usage, clone the kit next to your project as in the first command above.
 
 ## Usage
 
-Check the draft from your project directory, whether you or an agent wrote it. Replace README.md with it only after the check reports 0 failures:
+Read the draft, whether you or an agent wrote it, and replace README.md with it only when you are satisfied.
+The check is optional and needs Node.js; CI runs it on Node.js 22. Run it from your project directory and replace README.md once it reports 0 failures:
 
 ```console
 $ node ../vibe-readme-template/scripts/check.mjs --readme README.draft.md
 check: 1 file read, 0 failures
 $ mv README.draft.md README.md
 ```
+
+Without Node.js, read the draft against the caps in [blocks/INDEX.md][catalog], then replace README.md with it.
 
 With no arguments, the script checks the kit it belongs to: the line caps of the two templates and the contract, the catalog and block files,
 CLAUDE.md, the root README.md and `examples/*/README.md`. Other README files in this repository are not read.
