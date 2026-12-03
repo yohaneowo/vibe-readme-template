@@ -17,6 +17,8 @@ jobs:
           node-version: 22
       - name: Check templates, catalog and READMEs
         run: node scripts/check.mjs
+      - name: Test scripts/check.mjs
+        run: node --test scripts/check.test.mjs
       - name: Test examples/cli-node
         working-directory: examples/cli-node
         run: npm test
