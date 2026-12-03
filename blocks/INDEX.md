@@ -34,8 +34,9 @@ Block files under `blocks/` hold snippets and nothing else. Ready-made badge URL
     definitions and in `src`, `href` and `srcset` values written on one line, image hosts per track, badge counts per class
     and track, hero images that are files in the repository, live widgets, optional and non-hook block counts, block markers
     of the wrong track or of the profile pack, the back-to-top anchor, back-to-top links per section (counted once per line),
-    the `<script>`, `<iframe>` and `<style>` elements and the `style`, `class` and `id` attributes on any tag (on the full
-    track except the anchor of override 7), listed words and line caps. Everything else is checked by reading: any other
+    the `<script>`, `<iframe>` and `<style>` elements and the `style`, `class` and `id` attributes on any tag, written as
+    an ordinary `name=value` assignment it can read on the tag (on the full track except the anchor of override 7), listed
+    words and line caps. Everything else is checked by reading: any other
     element or attribute outside rule 7 (on the full track, override 7), such as a bare `<h3>` or `<ol>` in a lean README;
     "include when" evidence, sentence and nav-link counts, rendered sizes, one badge style per row, roadmap and table row
     caps, wording rules other than the listed words, the table-of-contents entries, and every profile cap. The script does
@@ -43,7 +44,9 @@ Block files under `blocks/` hold snippets and nothing else. Ready-made badge URL
     pinned commit of a skill-icon URL; remote images in a hero, such as two avatars; a badge shown only as a `srcset`
     candidate of a `<source>` element, whose host is checked but which is not counted (an `<img>` is counted once when it
     has a `src`, and once per `srcset` URL when it has none); a label defined twice with the same URL; `<video>` elements;
-    a back-to-top link without its anchor; two back-to-top links on one line.
+    a back-to-top link without its anchor; two back-to-top links on one line; a `style`, `class` or `id` attribute that
+    comes after a quoted value containing `>`, as in `<img alt="n > 1" class="plot">`, or that has no `=`, as in
+    `<div class>`.
 
 ## Legacy Compatibility Overrides
 
