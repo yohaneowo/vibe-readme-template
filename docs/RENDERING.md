@@ -21,14 +21,18 @@ Nothing here was confirmed by rendering test pages on GitHub.
 | Codex concatenates AGENTS.md files from the project root down to the current directory and stops at `project_doc_max_bytes`, 32 KiB by default. | [OpenAI Codex docs: AGENTS.md][codex] |
 | By default, Claude Code reads AGENTS.md only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it. The user's `~/.claude/CLAUDE.md`, the organization's managed `CLAUDE.md` and `.claude/rules/` files do not count, and keep loading alongside AGENTS.md. The "Project instructions" setting `claude-md-and-agents-md` makes it read both. Reading AGENTS.md directly needs v2.1.277 or later and is unavailable in some sessions, which read CLAUDE.md files only. A CLAUDE.md that imports AGENTS.md includes it. | [Claude Code docs: memory, "AGENTS.md"][claude] |
 | llms.txt is a proposal for a file that helps agents use a website. | [llmstxt.org][llms] |
+| Standard HTML anchor tags, `<a name="unique-anchor-name"></a>`, create navigation anchor points anywhere in a document; a link to the `name` value works with the same syntax as a link to a heading anchor. Custom anchors are not included in the document outline. | [GitHub Docs: Basic writing and formatting syntax, "Custom anchors"][basic] |
+| GitHub shows a profile README on the profile page when a repository has the same name as the GitHub user name, is public, and has a non-empty README.md in its root. | [GitHub Docs: Managing your profile README, "Prerequisites"][profile-readme] |
 | `<picture>` with `<source media="(prefers-color-scheme: dark)">` shows a different image for light and dark mode; the `<img>` inside is the fallback when no source matches. | [GitHub Docs: Quickstart for writing on GitHub, "Adding an image to suit your visitors"][quickstart]; generally available since the [GitHub Changelog entry of 2022-08-15][changelog] |
 
 ## Not verified
 
 - That `align`, `width`, `height`, `<kbd>`, `<sub>`, `<b>`, `<strong>`, `<code>`, `<ol>`, `<ul>`, `<li>` and `<table>` markup survive GitHub's sanitiser. GitHub publishes no allowlist; they are widely used in practice.
-- That the back-to-top anchor works. The github/markup README says `id` attributes are removed. Observed on 2026-12-03: GitHub's
-  REST API returned the rendered README of othneildrew/Best-README-Template with `<a id="user-content-readme-top"></a>` and
-  `(<a href="#readme-top">back to top</a>)` inside `<p align="right" dir="auto">`. No GitHub page documents the `user-content-` prefix or the jump.
+- That the back-to-top anchor in its `id` form (`back-to-top · readme-top-anchor`, the source's) works. The github/markup README
+  says `id` attributes are removed. Observed on 2026-12-03: GitHub's REST API returned the rendered README of
+  othneildrew/Best-README-Template with `<a id="user-content-readme-top"></a>` and `(<a href="#readme-top">back to top</a>)`
+  inside `<p align="right" dir="auto">`. No GitHub page documents the `user-content-` prefix or the jump for `id`.
+  The `name` form (`back-to-top · readme-top-name`) is the documented custom anchor above.
 - That relative paths inside raw HTML `src` and `srcset` attributes are rewritten like Markdown image paths.
 - Size or node limits for Mermaid diagrams.
 - How Cursor, GitHub Copilot, Gemini CLI or other coding agents load AGENTS.md.
@@ -68,3 +72,4 @@ The source repositories load stats cards from the public github-readme-stats ins
 [quickstart]: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github
 [changelog]: https://github.blog/changelog/2022-08-15-specify-theme-context-for-images-in-markdown-ga/
 [gse]: https://github.com/stats-organization/github-stats-extended#migration-from-github-readme-stats
+[profile-readme]: https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme

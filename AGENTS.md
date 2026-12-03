@@ -20,13 +20,15 @@ for a README built from a full template. Profile READMEs are checked by reading.
 | File | Owns | Rule |
 | --- | --- | --- |
 | `templates/README.core.md` | The project-track skeleton | <= 120 lines. Change only with a version bump in its first line. |
-| `templates/README.full.md`, `templates/README.full-tasks.md` | The full-track skeletons: the othneildrew and iuricode section sets | <= 220 lines each. Built only from block snippets. Version in the first line. |
+| `templates/README.full.md`, `templates/README.full-tasks.md` | The full-track skeletons: the othneildrew and iuricode section sets | <= 220 lines each. Built from block snippets; their Usage and License sections are their own text (rule 1 of `blocks/INDEX.md`). Version in the first line. |
 | `templates/PROFILE.core.md` | The profile-track skeleton | <= 40 lines. Same slot and comment conventions as the core. |
 | `templates/PROFILE.full.md` | The full profile skeleton: the seven iuricode profile styles | <= 220 lines. Built only from `profile` and `stats-cards` snippets. |
+| `templates/profile-styles/style-0N.md` | One full profile style each, assembled as in iuricode `perfil/exemplo-0N.md`, ready to copy | <= 220 lines. Built only from `profile` and `stats-cards` snippets; within rule 9 of `blocks/INDEX.md`. |
 | `agent/COMPOSE.md` | The composer contract | <= 45 lines. Every rule must be checkable against repository files. |
 | `blocks/INDEX.md` | The catalog: every block, its "include when" evidence, its caps, the track caps and the third-party host allow-list | The normative source for caps and conditions. The template headers, `agent/COMPOSE.md` and `scripts/check.mjs` mirror its numbers. |
 | `blocks/<id>.md` | Snippets for one block | 1 to 4 `## variant:` sections, or the number INDEX.md rule 10 gives that block; one fenced snippet each, at most 3 note lines. No metadata. |
-| `docs/BADGE-CATALOG.md` | Ready-made badge URLs, card themes and icon names | URLs copied unchanged from the source repositories; each section names its source. |
+| `docs/BADGE-CATALOG.md` | Ready-made badge URLs, card previews with their code, themes and icon names | URLs copied from the source repositories; each section names its source and states every change (host, names, labels). |
+| `docs/FORMATTING.md` | Alerts, collapsed sections, diagrams and maps, each rendered next to the Markdown that produces it | Written for the kit; the rendered result and its code block stay identical. |
 | `docs/LEGACY-COVERAGE.md` | Where each othneildrew and iuricode pattern lives in the kit | One row per pattern; no empty cell. Update it when a block or template it names changes. |
 | `THIRD_PARTY_NOTICES.md` | Licence notices for adapted material | Keep in step with what the blocks adapt. |
 | `agent/SSOT.md` | The README / AGENTS.md / llms.txt boundary | Change the table and the rules together. |
@@ -45,6 +47,7 @@ for a README built from a full template. Profile READMEs are checked by reading.
   revolutionary, blazing or cutting-edge as claims. No emoji in headings, no exclamation marks, no "Welcome to".
   Snippets and full templates that reproduce an emoji-heading style are the exception; they say the emoji stay only on request.
 - Output pasted into any README or DECISIONS.md must come from a run you observed.
+- No email address in any file (commit identities aside). Where a source shows one, write the `EMAIL` or `{{contact_email}}` placeholder.
 - All files in English, LF line endings (`.gitattributes`).
 
 ## Off limits

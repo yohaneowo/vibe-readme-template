@@ -1,7 +1,8 @@
-<!-- PROFILE.core.md v0.1 · profile track. agent/COMPOSE.md covers the project track only; compose a profile with the profile rules in blocks/INDEX.md. -->
+<!-- PROFILE.core.md v0.2 · profile track. agent/COMPOSE.md covers the project track only; compose a profile with the profile rules in blocks/INDEX.md. -->
 <!-- Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each section you keep; delete it with any section you delete. -->
 <!-- Caps: blocks/INDEX.md, rows "badges" and "profile", and global rule 9. Project blocks do not go into a profile. -->
 <!-- Check the profile caps by reading: scripts/check.mjs checks project-track READMEs only, so its badge and line caps do not apply here. -->
+<!-- GitHub shows this file on your profile page when it is README.md in the root of a public repository named after your user name. -->
 
 # {{display_name}}
 

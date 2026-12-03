@@ -75,12 +75,17 @@ Full profile. The illustration is a file committed to the profile repository. Co
   <img src="https://img.shields.io/badge/-Gmail-FF0000?style=flat-square&labelColor=FF0000&logo=gmail&logoColor=white" alt="Gmail"/></a>
   <a href="https://www.linkedin.com/in/{{linkedin_username}}" title="LinkedIn">
   <img src="https://img.shields.io/badge/-Linkedin-0e76a8?style=flat-square" alt="LinkedIn"/></a>
+  <a href="https://wa.me/{{whatsapp_number}}" title="WhatsApp">
+  <img src="https://img.shields.io/badge/-WhatsApp-25d366?style=flat-square&labelColor=25d366&logo=whatsapp&logoColor=white" alt="WhatsApp"/></a>
+  <a href="https://facebook.com/{{facebook_username}}" title="Facebook">
+  <img src="https://img.shields.io/badge/-Facebook-3b5998?style=flat-square&labelColor=3b5998&logo=facebook&logoColor=white" alt="Facebook"/></a>
   <a href="https://instagram.com/{{instagram_username}}" title="Instagram">
   <img src="https://img.shields.io/badge/-Instagram-DF0174?style=flat-square&labelColor=DF0174&logo=instagram&logoColor=white" alt="Instagram"/></a>
 </p>
 ````
 
-Full profile. More services (WhatsApp, Facebook) are in docs/BADGE-CATALOG.md. Use only addresses the owner chose to publish.
+Full profile. The source's five services; delete the link and badge of one the owner did not choose to publish.
+`whatsapp_number` is the full number with country code, digits only. More services: docs/BADGE-CATALOG.md.
 
 ## variant: contact-badges
 
@@ -158,11 +163,11 @@ Featured projects: [{{project_1}}][project-1]
 <br/>
 <br/>
 
-Find me on [LinkedIn][linkedin-profile] for a detailed description of my work experience, education and certifications.
+Find me on [LinkedIn][linkedin-link] for a detailed description of my work experience, education and certifications.
 
 [company-1]: {{company_1_url}}
 [project-1]: {{project_1_url}}
-[linkedin-profile]: {{linkedin_url}}
+[linkedin-link]: {{linkedin_url}}
 ````
 
 Full profile. Repeat the entry from the logo line to `<br/>` per job. Logos are the organisations' GitHub avatars.
@@ -193,9 +198,12 @@ Full profile. Keep the emoji only when the user asked for emoji headings.
 <code><img height="32" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/{{topic_1}}/{{topic_1}}.png" alt="{{skill_1}}"/></code>
 <code><img height="32" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/{{topic_2}}/{{topic_2}}.png" alt="{{skill_2}}"/></code>
 <code><img height="32" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/{{topic_3}}/{{topic_3}}.png" alt="{{skill_3}}"/></code>
+
+---
 ````
 
-Full profile. Topic names are in docs/BADGE-CATALOG.md, "Skill icon topics". One line per skill.
+Full profile. Topic names are in docs/BADGE-CATALOG.md, "Skill icon topics". One line per skill; the source has 12.
+The icons are fixed images at a pinned commit, not live widgets (blocks/INDEX.md rule 9). The rule closes the section.
 
 ## variant: about-bullets
 

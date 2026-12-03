@@ -65,12 +65,14 @@ Delete the `version-badge` and `version-url` definitions from the core reference
 [issues-shield]: https://img.shields.io/github/issues/{{owner}}/{{repo}}.svg?style=for-the-badge
 [issues-url]: {{repo_url}}/issues
 [license-shield]: https://img.shields.io/github/license/{{owner}}/{{repo}}.svg?style=for-the-badge
+[license-url]: {{license_file}}
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://linkedin.com/in/{{linkedin_username}}
 ````
 
 Full track only: six badges, and forks, stars and LinkedIn are not health facts. Goes above the hero.
 Delete the core `ci-badge`, `version-badge` and `license-badge` definitions that are no longer used.
+LinkedIn is a contact badge: its URL points at the owner's profile, not at the repository (agent/COMPOSE.md rule 16).
 
 ## variant: repo-stats
 
@@ -101,11 +103,15 @@ Full track only: five badges, shown as images without links. Goes under the titl
 [![PRs welcome][prs-welcome-badge]][contributing]
 
 [license-color-badge]: https://img.shields.io/github/license/{{owner}}/{{repo}}?style=for-the-badge&color={{badge_color}}
+[license-url]: {{license_file}}
 [stars-color-badge]: https://img.shields.io/github/stars/{{owner}}/{{repo}}?style=for-the-badge&color={{badge_color}}
 [stars-link]: {{repo_url}}/stargazers
 [forks-color-badge]: https://img.shields.io/github/forks/{{owner}}/{{repo}}?style=for-the-badge&color={{badge_color}}
 [forks-link]: {{repo_url}}/network/members
 [prs-welcome-badge]: https://img.shields.io/badge/PRs-welcome-{{badge_color}}?style=for-the-badge
+[contributing]: CONTRIBUTING.md
 ````
 
 Full track only (stars, forks and a static badge). One `badge_color` hex value, without `#`, for the whole row.
+The PRs-welcome badge links CONTRIBUTING.md: use it only when that file exists. In the source the row sits inside
+the centered header, between the tagline and the nav row: `hero · centered title and nav row`.

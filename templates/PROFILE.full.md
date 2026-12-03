@@ -1,9 +1,13 @@
-<!-- PROFILE.full.md v0.1 · profile track, full layout: the seven profile styles of iuricode/readme-template (perfil/exemplo-01.md to exemplo-07.md). -->
-<!-- Pick one style and keep only its sections, in this order. Delete every other section with its marker. -->
-<!--   01 illustration-intro, contact-badges-html · 02 code-intro · 03 stats-beside-intro · 04 work-experience -->
-<!--   05 greeting-emoji, skill-icons, stats card · 06 visitor counter, about-bullets, skill-badges-grouped, stats card in HTML, contact-badges -->
+<!-- PROFILE.full.md v0.2 · profile track, full layout: the seven profile styles of iuricode/readme-template (perfil/exemplo-01.md to exemplo-07.md). -->
+<!-- Each style, assembled as in the source, is also a file of its own: templates/profile-styles/style-01.md to style-07.md. -->
+<!-- Here: pick one style and keep only its sections, in this order. Delete every other section with its marker. -->
+<!--   01 illustration-intro, contact-badges-html (5 badges) · 02 code-intro · 03 stats-beside-intro · 04 work-experience (3 jobs) -->
+<!--   05 greeting-emoji, skill-icons (12 icons, ends with ---), stats card (unlinked) · 06 visitor counter, about-bullets, -->
+<!--   skill-badges-grouped (22 badges in 4 groups), stats card in HTML, contact-badges (3 badges) -->
 <!--   07 greeting-emoji (heading only, without emoji), dashboard table, centered visitor counter -->
-<!-- Caps: blocks/INDEX.md, rule 9, full profile (checked by reading). Emoji stay only when the user asked for emoji headings. -->
+<!-- Caps: blocks/INDEX.md, rule 9, full profile (checked by reading): 06 has 25 badges and 2 live widgets, 07 has 4 live widgets. -->
+<!-- GitHub shows this file on your profile page when it is README.md in the root of a public repository named after your user name. -->
+<!-- Emoji stay only when the user asked for emoji headings. -->
 
 <!-- block:stats-cards · visitor counter -->
 ![Profile visitor count][visitor-count]
@@ -45,6 +49,12 @@
   <img src="https://img.shields.io/badge/-Gmail-FF0000?style=flat-square&labelColor=FF0000&logo=gmail&logoColor=white" alt="Gmail"/></a>
   <a href="https://www.linkedin.com/in/{{linkedin_username}}" title="LinkedIn">
   <img src="https://img.shields.io/badge/-Linkedin-0e76a8?style=flat-square" alt="LinkedIn"/></a>
+  <a href="https://wa.me/{{whatsapp_number}}" title="WhatsApp">
+  <img src="https://img.shields.io/badge/-WhatsApp-25d366?style=flat-square&labelColor=25d366&logo=whatsapp&logoColor=white" alt="WhatsApp"/></a>
+  <a href="https://facebook.com/{{facebook_username}}" title="Facebook">
+  <img src="https://img.shields.io/badge/-Facebook-3b5998?style=flat-square&labelColor=3b5998&logo=facebook&logoColor=white" alt="Facebook"/></a>
+  <a href="https://instagram.com/{{instagram_username}}" title="Instagram">
+  <img src="https://img.shields.io/badge/-Instagram-DF0174?style=flat-square&labelColor=DF0174&logo=instagram&logoColor=white" alt="Instagram"/></a>
 </p>
 
 <!-- block:profile · intro as code -->
@@ -88,7 +98,7 @@ Featured projects: [{{project_1}}][project-1]
 <br/>
 <br/>
 
-Find me on [LinkedIn][linkedin-profile] for a detailed description of my work experience, education and certifications.
+Find me on [LinkedIn][linkedin-link] for a detailed description of my work experience, education and certifications.
 
 <!-- block:profile · about me bullets -->
 ## About me
@@ -103,6 +113,8 @@ Find me on [LinkedIn][linkedin-profile] for a detailed description of my work ex
 
 <code><img height="32" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/{{topic_1}}/{{topic_1}}.png" alt="{{skill_1}}"/></code>
 <code><img height="32" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/{{topic_2}}/{{topic_2}}.png" alt="{{skill_2}}"/></code>
+
+---
 
 <!-- block:profile · skill badges by group -->
 ## My Skills
@@ -119,7 +131,7 @@ Find me on [LinkedIn][linkedin-profile] for a detailed description of my work ex
 <!-- block:stats-cards · stats card -->
 ## ⭐ GitHub Stats
 
-[![{{github_user}} GitHub stats][stats-card]][stats-source]
+![GitHub Stats][stats-card]
 
 <!-- block:stats-cards · stats card in HTML -->
 <a href="https://github.com/{{github_user}}" title="{{display_name}} on GitHub">
@@ -166,12 +178,10 @@ Find me on [LinkedIn][linkedin-profile] for a detailed description of my work ex
 [visitor-count]: https://komarev.com/ghpvc/?username={{github_user}}&color={{color}}
 [company-1]: {{company_1_url}}
 [project-1]: {{project_1_url}}
-[linkedin-profile]: {{linkedin_url}}
 [skill-1]: https://img.shields.io/badge/-{{skill_1_label}}-333333?style=flat&logo={{skill_1_logo}}
 [skill-2]: https://img.shields.io/badge/-{{skill_2_label}}-333333?style=flat&logo={{skill_2_logo}}
 [skill-3]: https://img.shields.io/badge/-{{skill_3_label}}-333333?style=flat&logo={{skill_3_logo}}
-[stats-card]: https://github-stats-extended.vercel.app/api?username={{github_user}}&show_icons=true&theme={{theme}}
-[stats-source]: https://github.com/stats-organization/github-stats-extended
+[stats-card]: https://github-stats-extended.vercel.app/api?username={{github_user}}&show_icons=true
 [linkedin-badge]: https://img.shields.io/badge/-{{linkedin_username}}-blue?style=flat-square
 [linkedin-link]: {{linkedin_url}}
 [email-badge]: https://img.shields.io/badge/-{{contact_email_label}}-006bed?style=flat-square&logo=Gmail&logoColor=white

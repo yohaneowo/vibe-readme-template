@@ -45,6 +45,8 @@ The angle-bracket names stay as written: the reader replaces them.
 ## Be one of the contributors
 
 Want to be part of this project? Read [CONTRIBUTING.md][contributing] to see how to contribute.
+
+[contributing]: CONTRIBUTING.md
 ````
 
-Only when CONTRIBUTING.md exists. Uses the `contributing` reference definition from the template.
+Only when CONTRIBUTING.md exists. If the reference list already defines `[contributing]` with this path, keep one definition.

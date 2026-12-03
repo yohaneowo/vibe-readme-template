@@ -112,23 +112,29 @@ Replaces everything from the core quickstart marker to the next heading.
 ### Installation
 
 1. {{setup_step_1}}
-2. Clone the repo
+2. Clone the repo and enter its directory
    ```sh
    git clone {{repo_url}}.git
+   cd {{repo}}
    ```
 3. {{install_step}}
    ```sh
    {{install_command}}
    ```
-4. Change git remote url to avoid accidental pushes to base project
+4. {{config_step}}
+   ```{{config_language}}
+   {{config_line}}
+   ```
+5. Change git remote url to avoid accidental pushes to base project
    ```sh
    git remote set-url origin {{your_fork_url}}
    git remote -v # confirm the changes
    ```
 ````
 
-Full track. Replaces the `## Quickstart` heading and everything down to the next `##` heading.
-Delete step 1 if the project needs no setup before cloning. Every command needs a source, as in agent/COMPOSE.md.
+Full track. Replaces the `## Quickstart` heading and everything down to the next `##` heading. Five steps, as in the source.
+Steps 1 (setup before cloning, such as an API key) and 4 (a setting in a config file, in that file's language) are optional:
+delete one the project does not need and renumber. Every command needs a source; `cd` follows from the clone command.
 
 ## variant: per-os-install
 
@@ -165,6 +171,9 @@ To use {{project_name}}, follow these steps:
 ```bash
 {{usage_example}}
 ```
+
+{{usage_notes}}
+<!-- slot: usage_notes = run commands, examples and an options reference users will find useful, from the repo's docs. -->
 
 [guide]: {{guide_url}}
 ````

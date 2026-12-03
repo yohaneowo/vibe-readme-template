@@ -89,3 +89,33 @@ The `template=` names must match files in .github/ISSUE_TEMPLATE; otherwise dele
 ````
 
 Full track. The sentence about the project then comes from an `about` block below the badges.
+
+## variant: centered-title-nav
+
+````markdown
+<!-- block:hero · centered title and nav row -->
+<div align="center">
+
+# {{title_emoji}} {{project_name}}
+
+**{{tagline}}**<br/>
+{{second_line}}
+
+<!-- slot: the badges hook goes here, marker included: badges · community in the source. -->
+
+[{{nav_1}}][nav-1] · [{{nav_2}}][nav-2] · [{{nav_3}}][nav-3] · [{{nav_4}}][nav-4] · [{{nav_5}}][nav-5] · [{{nav_6}}][nav-6]
+
+</div>
+
+---
+
+[nav-1]: {{nav_1_path}}
+[nav-2]: {{nav_2_path}}
+[nav-3]: {{nav_3_path}}
+[nav-4]: {{nav_4_path}}
+[nav-5]: {{nav_5_path}}
+[nav-6]: {{nav_6_path}}
+````
+
+Full track. The header of iuricode's `README.md`: bold tagline, a second line after `<br/>`, badges, then up to 6 nav links.
+Each nav link points at a folder or file that exists. Delete `{{title_emoji}} ` unless the user asked for emoji headings.

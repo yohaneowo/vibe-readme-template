@@ -235,44 +235,120 @@ test('an unknown track is rejected', () => {
   assert.match(r.err, /unknown track: wide/);
 });
 
-// Fill a full template the way a composer would: URLs for *_url slots, o/r for owner and repo, x elsewhere.
-function fillTemplate(name) {
-  return readFileSync(join(ROOT, 'templates', name), 'utf8')
+// Fill a full template the way a composer would: URLs for *_url slots, o/r for owner and repo, the slot's own
+// name elsewhere, so no two URLs coincide. *_path and *_file slots become file names that filesFor() creates.
+function fill(text, overrides = {}) {
+  return text
     .split('\n')
     .filter((line) => !/<!--\s*slot:/.test(line))
     .join('\n')
     .replace(/\{\{(\w+)\}\}/g, (_, slot) => {
+      if (slot in overrides) return overrides[slot];
       if (slot === 'owner') return 'o';
       if (slot === 'repo') return 'r';
       if (slot === 'repo_url') return 'https://github.com/o/r';
-      if (slot.endsWith('_url')) return 'https://example.com/x';
-      return 'x';
+      if (slot.endsWith('_url')) return `https://example.com/${slot}`;
+      return slot.replace(/_/g, '-');
     });
 }
+// The files a filled template links to: one per *_path or *_file slot, plus CONTRIBUTING.md.
+function filesFor(text) {
+  const files = { 'CONTRIBUTING.md': '' };
+  for (const m of text.matchAll(/\{\{(\w+_(?:path|file))\}\}/g)) files[m[1].replace(/_/g, '-')] = '';
+  return files;
+}
+const templateText = (name) => readFileSync(join(ROOT, 'templates', name), 'utf8');
+const fillTemplate = (name, overrides) => fill(templateText(name), overrides);
 
 for (const name of ['README.full.md', 'README.full-tasks.md']) {
   test(`${name}, filled, passes the full track and fails the lean track`, () => {
-    const files = { x: '', LICENSE: '', 'CONTRIBUTING.md': '' };
+    const files = filesFor(templateText(name));
     const full = checkFull(fillTemplate(name), files);
     assert.equal(full.status, 0, full.out);
     assert.equal(check(fillTemplate(name), files).status, 1);
   });
 }
 
+test('the licence link of README.full-tasks.md follows the licence file the project has', () => {
+  const readme = fillTemplate('README.full-tasks.md', { license_file: 'LICENSE.md' });
+  const files = { ...filesFor(templateText('README.full-tasks.md')), 'LICENSE.md': '' };
+  delete files['license-file'];
+  const r = checkFull(readme, files);
+  assert.equal(r.status, 0, r.out);
+});
+
+// The snippet of one variant of a block file, with its reference definitions split off.
+function snippet(block, variant) {
+  const text = readFileSync(join(ROOT, 'blocks', `${block}.md`), 'utf8');
+  const start = text.indexOf(`## variant: ${variant}\n`);
+  assert.notEqual(start, -1, `${block} · ${variant}`);
+  const open = text.indexOf('````markdown\n', start) + '````markdown\n'.length;
+  const lines = text.slice(open, text.indexOf('\n````', open)).split('\n');
+  const isDef = (l) => /^\[[^\]]+\]:\s/.test(l);
+  return { body: lines.filter((l) => !isDef(l)), defs: lines.filter(isDef) };
+}
+
+// Put a variant in place of the block of the same id in a template, as rule 6 and 7 of blocks/INDEX.md say:
+// the snippet replaces the marker and the lines up to the next blank line, its definitions join the reference list
+// (a label already there is kept once), and definitions nothing uses any more are deleted.
+function compose(template, block, variant) {
+  const lines = readFileSync(join(ROOT, 'templates', template), 'utf8').split('\n');
+  const at = lines.findIndex((l) => l.startsWith(`<!-- block:${block} `));
+  assert.notEqual(at, -1, `${template} has no ${block} block`);
+  let end = at;
+  while (end < lines.length && lines[end].trim() !== '') end += 1;
+  const { body, defs } = snippet(block, variant);
+  const out = [...lines.slice(0, at), ...body.filter((l) => l.trim() !== ''), ...lines.slice(end)];
+  const label = (l) => l.match(/^\[([^\]]+)\]:/)[1].toLowerCase();
+  const have = new Set(out.filter((l) => /^\[[^\]]+\]:\s/.test(l)).map(label));
+  for (const d of defs) if (!have.has(label(d))) out.push(d);
+  const text = out.join('\n');
+  return text
+    .split('\n')
+    .filter((l) => {
+      if (!/^\[[^\]]+\]:\s/.test(l)) return true;
+      const name = label(l).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`\\]\\[${name}\\]`, 'i').test(text);
+    })
+    .join('\n');
+}
+
+for (const template of ['README.full.md', 'README.full-tasks.md']) {
+  for (const variant of ['project-shields', 'repo-stats', 'community']) {
+    test(`badges · ${variant} composed into ${template} defines every link it uses`, () => {
+      const text = compose(template, 'badges', variant);
+      const r = checkFull(fill(text), filesFor(text));
+      assert.equal(r.status, 0, r.out);
+    });
+  }
+}
+
+test('contributing · invitation composed into README.full.md defines its link', () => {
+  const text = compose('README.full.md', 'contributing', 'invitation');
+  const r = checkFull(fill(text), filesFor(text));
+  assert.equal(r.status, 0, r.out);
+});
+
+test('a full-track variant that leaves a link to a template definition fails', () => {
+  const r = checkRepoCopy({ 'blocks/contributing.md': { from: '\n[contributing]: CONTRIBUTING.md\n', to: '\n' } });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^blocks\/contributing\.md:\d+: reference link \[contributing\] is used but not defined in the snippet \(full-track variants define their own\)$/m);
+});
+
 test('the othneildrew layout keeps its six top badges and eight built-with badges', () => {
   const readme = fillTemplate('README.full.md').replace(
-    /^\* \[!\[x\]\[tech-3-badge\]\]\[tech-3-url\]$/m,
+    /^\* \[!\[tech-3\]\[tech-3-badge\]\]\[tech-3-url\]$/m,
     range(6).map((n) => `* [![t${n}][tech-3-badge]][tech-3-url]`).join('\n'),
   );
   assert.equal((readme.match(/\[tech-3-badge\]\]/g) || []).length, 6);
-  const r = checkFull(readme, { x: '' });
+  const r = checkFull(readme, filesFor(templateText('README.full.md')));
   assert.equal(r.status, 0, r.out);
 });
 
 test('a fifth variant in a block without an exception fails', () => {
   const extra = ['', '## variant: x', '', '````markdown', '<!-- block:architecture · x -->', 'x', '````', ''].join('\n');
   const more = (n) => Array.from({ length: n }, () => extra).join('');
-  const r = checkRepoCopy({ 'blocks/architecture.md': { from: /\n$/, to: `\n${more(3)}` } });
+  const r = checkRepoCopy({ 'blocks/architecture.md': { from: /\n$/, to: `\n${more(2)}` } });
   assert.equal(r.status, 1);
   assert.match(r.out, /^blocks\/architecture\.md:1: 5 variants, cap is 4$/m);
 });
@@ -302,4 +378,104 @@ test('a full block id the script does not know fails', () => {
   });
   assert.equal(r.status, 1);
   assert.match(r.out, /^blocks\/INDEX\.md:1: full ids in the catalog \(.*glossary.*\) differ from FULL_IDS in scripts\/check\.mjs$/m);
+});
+
+// Images in HTML that span several lines, <picture> sources and workflow badge hosts.
+
+const imgLines = (url) => `<img\n  src="${url}"\n  alt="b"\n/>`;
+
+test('badges in multi-line <img> tags are counted on both tracks', () => {
+  const lean = check(range(5).map((n) => imgLines(`https://img.shields.io/badge/b-${n}-green`)).join('\n') + '\n');
+  assert.equal(lean.status, 1);
+  assert.match(lean.out, /: 5 badges, cap is 4$/m);
+  const full = checkFull(range(7).map((n) => imgLines(`https://img.shields.io/badge/b-${n}-green`)).join('\n') + '\n');
+  assert.equal(full.status, 1);
+  assert.match(full.out, /: 7 status badges, cap is 6 \(full track\)$/m);
+});
+
+test('built-with badges in multi-line <img> tags are counted', () => {
+  const stack = range(13).map((n) => `* ${imgLines(`https://img.shields.io/badge/t-${n}-blue`)}`);
+  const r = checkFull(['<!-- block:built-with · badge list -->', '### Built With', '', ...stack, ''].join('\n'));
+  assert.equal(r.status, 1);
+  assert.match(r.out, /: 13 built-with badges, cap is 12 \(full track\)$/m);
+});
+
+test('a <source srcset> from a host off the allow-list fails both tracks', () => {
+  const readme = ['<picture>', '  <source media="(prefers-color-scheme: dark)"', '    srcset="https://cards.example.org/dark.svg">', '  <img src="x" alt="logo">', '</picture>', ''].join('\n');
+  for (const r of [check(readme, { x: '' }), checkFull(readme, { x: '' })]) {
+    assert.equal(r.status, 1);
+    assert.match(r.out, /^README\.md:2: image host is not .*: https:\/\/cards\.example\.org\/dark\.svg$/m);
+  }
+});
+
+test('a workflow badge path on a host other than github.com fails both tracks', () => {
+  const good = '![CI](https://github.com/o/r/actions/workflows/ci.yml/badge.svg)\n';
+  assert.equal(check(good).status, 0);
+  const bad = '![CI](https://example.org/o/r/actions/workflows/ci.yml/badge.svg)\n';
+  for (const r of [check(bad), checkFull(bad)]) {
+    assert.equal(r.status, 1);
+    assert.match(r.out, /^README\.md:1: image host is not .*example\.org/m);
+  }
+});
+
+test('a style attribute on its own line of a multi-line tag fails', () => {
+  const r = check('<img\n  src="x"\n  style="width:1px"\n  alt="a">\n', { x: '' });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^README\.md:1: disallowed HTML attribute \(style, class or id\)$/m);
+});
+
+// Counts and track rules the catalog states.
+
+test('a second hero image fails', () => {
+  const readme = ['<!-- block:hero · x -->', '<img src="x" alt="logo">', '<img src="x" alt="banner">', '# P', ''].join('\n');
+  const r = check(readme, { x: '' });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^README\.md:3: 2 hero images, cap is 1$/m);
+});
+
+test('a fifth live widget fails the full track; avatars and skill icons are not widgets', () => {
+  const card = (n) => `![c${n}](https://github-stats-extended.vercel.app/api?username=u${n})`;
+  const fixed = ['![a](https://github.com/octocat.png)', '<img src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/c/c.png" alt="C">'];
+  assert.equal(checkFull([...range(4).map(card), ...fixed, ''].join('\n')).status, 0);
+  const r = checkFull([...range(5).map(card), ''].join('\n'));
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^README\.md:5: 5 live widgets, cap is 4 \(full track\)$/m);
+});
+
+test('a profile block marker fails a project README on both tracks', () => {
+  for (const r of [check('<!-- block:profile · intro -->\ntext\n'), checkFull('<!-- block:profile · intro -->\ntext\n')]) {
+    assert.equal(r.status, 1);
+    assert.match(r.out, /^README\.md:1: block "profile" belongs to the profile track; a project README cannot use it$/m);
+  }
+});
+
+test('the back-to-top anchor fails the lean track and may appear once on the full track', () => {
+  const lean = check('<a id="readme-top"></a>\n');
+  assert.equal(lean.status, 1);
+  assert.match(lean.out, /^README\.md:1: the back-to-top anchor belongs to the full track/m);
+  const twice = checkFull('<a id="readme-top"></a>\n<a name="readme-top"></a>\n');
+  assert.equal(twice.status, 1);
+  assert.match(twice.out, /^README\.md:2: second back-to-top anchor/m);
+  assert.equal(checkFull('<a name="readme-top"></a>\n').status, 0);
+});
+
+test('one back-to-top link per ## section, plus one at the end of a built-with subsection', () => {
+  const top = '<p align="right">(<a href="#readme-top">back to top</a>)</p>';
+  const ok = ['<a id="readme-top"></a>', '## About', '', top, '', '<!-- block:built-with · badge list -->', '### Built With', '', top, '', '## Next', '', top, ''];
+  assert.equal(checkFull(ok.join('\n')).status, 0);
+  const r = checkFull(['<a id="readme-top"></a>', '## About', '', top, '', top, ''].join('\n'));
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^README\.md:6: second back-to-top link in this "##" section, cap is 1$/m);
+});
+
+test('a URL defined under two labels fails', () => {
+  const r = check('[a][one] [b][two]\n\n[one]: https://example.com/x\n[two]: https://example.com/x\n');
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^README\.md:4: URL of \[two\] is already defined as \[one\]: https:\/\/example\.com\/x$/m);
+});
+
+test('a live-widget cap in the catalog that differs from the script fails', () => {
+  const r = checkRepoCopy({ 'blocks/INDEX.md': { from: '<= 4 live widgets (rule 5)', to: '<= 5 live widgets (rule 5)' } });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^blocks\/INDEX\.md:\d+: live widget cap is 5 here but 4 in scripts\/check\.mjs$/m);
 });

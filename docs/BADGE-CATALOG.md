@@ -1,18 +1,26 @@
 # Badge and widget catalog
 
 Ready-made badge and card URLs to copy into a README. Every image on this page is served live by a third-party host on the
-allow-list in [blocks/INDEX.md][index]; if the host is down, the image does not render. URLs are copied unchanged from
+allow-list in [blocks/INDEX.md][index]; if the host is down, the image does not render. URLs come from
 [iuricode/readme-template][iuri] (`badges-shields/`, `cards-status/`, `perfil/`, `repositorio/`) and
-[othneildrew/Best-README-Template][othneil] (`README.md`); each section names its source.
+[othneildrew/Best-README-Template][othneil] (`README.md`); each section names its source. The badge URLs of `badges-shields/`
+are copied unchanged. Elsewhere these changes are made, and each section states its own: the source's owner, repository and
+user names are written `OWNER`, `REPO` and `USER`; a sample address is written `EMAIL`; the label of the PRs-welcome badge is
+translated from Portuguese; the stats and top-language cards use `github-stats-extended.vercel.app` instead of the source's
+github-readme-stats instance, which was paused when checked on 2026-12-03 (see [docs/RENDERING.md][rendering]).
 
 ## How to use
 
-1. Copy the URL of the badge you want.
-2. In Markdown, write `![Label][label-badge]` and define `[label-badge]: URL` in the reference list at the bottom of the README.
-   In raw HTML, write `<img src="URL" alt="Label">`; reference links do not work inside HTML attributes.
-3. Replace `OWNER`, `REPO` and `USER` with your GitHub owner, repository and user name.
+1. Take the URL of the badge you want.
+2. Create the tag `<img src="BadgeURLHere" />` or use `![image](BadgeURLHere)`.
+3. Copy and paste it into your README.
 
-The badges are images rendered by [Shields.io][shields]; its site lists more badge types and parameters.
+Replace `OWNER`, `REPO`, `USER` and `EMAIL` with your GitHub owner, repository, user name and the address you chose to publish.
+In a README composed with this kit, write the Markdown form as a reference link, `![Label][label-badge]` with `[label-badge]: URL`
+in the reference list at the bottom (rule 7 of [blocks/INDEX.md][index]); in raw HTML the URL stays inline in `src`, with `alt` text.
+
+The badges are images rendered by Shields: [badges/shields][shields-project] on GitHub, [shields.io][shields] for more badge
+types and parameters. othneildrew's `BLANK_README.md` points to a larger list of ready-made badges: [inttter/md-badges][md-badges].
 
 Status badges go in the badge row and count against its cap. Technology badges go in a `built-with` block or a profile
 skills section, which have caps of their own. The caps are in [blocks/INDEX.md][index].
@@ -23,6 +31,7 @@ skills section, which have caps of their own. The caps are in [blocks/INDEX.md][
 
 ## Contents
 
+- [How to use][how-to-use]
 - [Contact][contact]
 - [Social][social]
 - [Blog][blog]
@@ -35,6 +44,7 @@ skills section, which have caps of their own. The caps are in [blocks/INDEX.md][
 - [Profile contact badges][profile-contact-badges]
 - [Repository badges][repository-badges]
 - [Badge styles][badge-styles]
+- [Stats cards][stats-cards]
 - [Stats card themes][stats-card-themes]
 - [Skill icon topics][skill-icon-topics]
 
@@ -292,17 +302,18 @@ Source: iuricode `perfil/exemplo-01.md` (flat-square, one colour per service) an
 | <img src="https://img.shields.io/badge/-Facebook-3b5998?style=flat-square&labelColor=3b5998&logo=facebook&logoColor=white" alt="Facebook"> | `https://img.shields.io/badge/-Facebook-3b5998?style=flat-square&labelColor=3b5998&logo=facebook&logoColor=white` |
 | <img src="https://img.shields.io/badge/-Instagram-DF0174?style=flat-square&labelColor=DF0174&logo=instagram&logoColor=white" alt="Instagram"> | `https://img.shields.io/badge/-Instagram-DF0174?style=flat-square&labelColor=DF0174&logo=instagram&logoColor=white` |
 
-From `perfil/exemplo-06.md`, with the user name or address as the message:
+From `perfil/exemplo-06.md`, with the user name or address as the message. `EMAIL` replaces the source's sample address;
+in the message write `-` as `--` and a space as `%20`:
 
 | Badge | URL |
 | --- | --- |
 | Linkedin | `https://img.shields.io/badge/-username-blue?style=flat-square` |
-| Gmail Badge | `https://img.shields.io/badge/-seuemail@email.com-006bed?style=flat-square&logo=Gmail&logoColor=white` |
+| Gmail Badge | `https://img.shields.io/badge/-EMAIL-006bed?style=flat-square&logo=Gmail&logoColor=white` |
 | GitHub | `https://img.shields.io/github/followers/USER?label=follow&style=social` |
 
 ## Repository badges
 
-Status badges about one repository. Replace `OWNER` and `REPO`. Sources: othneildrew `README.md` (project shields),
+Status badges about one repository. Replace `OWNER` and `REPO`, and `NAME` in the static badge. Sources: othneildrew `README.md` (project shields),
 iuricode `repositorio/exemplo-01.md` and iuricode `README.md`. Forks, stars, contributors and LinkedIn are full-track badges.
 
 | Badge | URL | Source |
@@ -336,23 +347,138 @@ Source: iuricode `badges-shields/readme.md`, section "Outros tipos de badges". S
 | <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook, For the badge"> | For the badge | `style=for-the-badge` |
 | <img src="https://img.shields.io/badge/Facebook-1877F2?style=social&logo=facebook&logoColor=white" alt="Facebook, Social"> | Social | `style=social` |
 
+## Stats cards
+
+Source: iuricode `cards-status/readme.md`. Each example shows the code to copy and, under it, the card that code renders.
+Copy the code into your README and replace `iuricode` with your GitHub user name. Changes from the source: the host is
+`github-stats-extended.vercel.app` and each card links to [GitHub-Stats-Extended][gse-project], the project that serves it,
+instead of anuraghazra/github-readme-stats. These cards are live widgets (rule 5 of [blocks/INDEX.md][index]).
+
+### Stats card
+
+```md
+[![iuricode](https://github-stats-extended.vercel.app/api?username=iuricode&theme=default)](https://github.com/stats-organization/github-stats-extended)
+```
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=default" alt="Stats card"></a>
+
+### Stats card with icons
+
+```md
+[![iuricode](https://github-stats-extended.vercel.app/api?username=iuricode&theme=default&show_icons=true)](https://github.com/stats-organization/github-stats-extended)
+```
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=default&show_icons=true" alt="Stats card with icons"></a>
+
+### Top languages
+
+```md
+[![iuricode](https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=default)](https://github.com/stats-organization/github-stats-extended)
+```
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=default" alt="Top languages"></a>
+
+### Top languages without hiding a language
+
+```md
+[![iuricode](https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&layout=compact)](https://github.com/stats-organization/github-stats-extended)
+```
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&layout=compact" alt="Top languages without hiding a language"></a>
+
 ## Stats card themes
 
-Source: iuricode `cards-status/readme.md`. Set `theme=` on a stats or top-languages card from the `stats-cards` block.
+Source: iuricode `cards-status/readme.md`, section "Temas". Change `default` in `theme=default` to the name of the theme you
+want. Available themes: dark, radical, merko, gruvbox, tokyonight, onedark, cobalt, synthwave, highcontrast and dracula.
+Each theme is shown on the stats card and on the top-languages card, as in the source.
 
-| Theme | Parameter |
-| --- | --- |
-| default | `theme=default` |
-| dark | `theme=dark` |
-| radical | `theme=radical` |
-| merko | `theme=merko` |
-| gruvbox | `theme=gruvbox` |
-| tokyonight | `theme=tokyonight` |
-| onedark | `theme=onedark` |
-| cobalt | `theme=cobalt` |
-| synthwave | `theme=synthwave` |
-| highcontrast | `theme=highcontrast` |
-| dracula | `theme=dracula` |
+### Default
+
+`theme=default`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=default" alt="Stats card, default theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=default" alt="Top languages, default theme"></a>
+
+### Dark
+
+`theme=dark`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=dark" alt="Stats card, dark theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=dark" alt="Top languages, dark theme"></a>
+
+### Radical
+
+`theme=radical`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=radical" alt="Stats card, radical theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=radical" alt="Top languages, radical theme"></a>
+
+### Merko
+
+`theme=merko`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=merko" alt="Stats card, merko theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=merko" alt="Top languages, merko theme"></a>
+
+### Gruvbox
+
+`theme=gruvbox`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=gruvbox" alt="Stats card, gruvbox theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=gruvbox" alt="Top languages, gruvbox theme"></a>
+
+### Tokyonight
+
+`theme=tokyonight`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=tokyonight" alt="Stats card, tokyonight theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=tokyonight" alt="Top languages, tokyonight theme"></a>
+
+### Onedark
+
+`theme=onedark`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=onedark" alt="Stats card, onedark theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=onedark" alt="Top languages, onedark theme"></a>
+
+### Cobalt
+
+`theme=cobalt`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=cobalt" alt="Stats card, cobalt theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=cobalt" alt="Top languages, cobalt theme"></a>
+
+### Synthwave
+
+`theme=synthwave`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=synthwave" alt="Stats card, synthwave theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=synthwave" alt="Top languages, synthwave theme"></a>
+
+### Highcontrast
+
+`theme=highcontrast`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=highcontrast" alt="Stats card, highcontrast theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=highcontrast" alt="Top languages, highcontrast theme"></a>
+
+### Dracula
+
+`theme=dracula`
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api?username=iuricode&theme=dracula" alt="Stats card, dracula theme"></a>
+
+<a href="https://github.com/stats-organization/github-stats-extended"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=iuricode&hide=html&layout=compact&theme=dracula" alt="Top languages, dracula theme"></a>
 
 Card parameters used by the source: `show_icons=true`, `hide=html` (top languages), `layout=compact`, `hide_border=false`,
 `include_all_commits=true`, `count_private=true`, `cache_seconds=`, and the colours `title_color`, `text_color`, `icon_color`, `bg_color`.
@@ -385,6 +511,12 @@ https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3
 [othneil]: https://github.com/othneildrew/Best-README-Template
 [simple-icons]: https://simpleicons.org
 [shields]: https://shields.io
+[shields-project]: https://github.com/badges/shields
+[md-badges]: https://github.com/inttter/md-badges
+[gse-project]: https://github.com/stats-organization/github-stats-extended
+[rendering]: RENDERING.md
+[how-to-use]: #how-to-use
+[stats-cards]: #stats-cards
 [contact]: #contact
 [social]: #social
 [blog]: #blog

@@ -1,6 +1,7 @@
-<!-- README.full-tasks.md v0.1 · project track, full layout: the section set of iuricode/readme-template, repositorio/exemplo-01.md. Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each block you use; delete a section together with its marker. -->
+<!-- README.full-tasks.md v0.2 · project track, full layout: the section set of iuricode/readme-template, repositorio/exemplo-01.md. Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each block you use; delete a section together with its marker. -->
 <!-- Full-track caps, mirrored from blocks/INDEX.md (the normative source): 6 status badges · 12 built-with badges · 1 hero image · 10 non-hook blocks · 300 lines after assembly. -->
 <!-- slot: the emoji in headings stay only when the user asked for emoji headings; otherwise delete each emoji and the space after it. -->
+<!-- slot: replace {{owner}}/{{repo}} with your user name and repository name; the lead sentences stay as written (blocks/INDEX.md rule 11). -->
 
 <!-- block:hero · title only -->
 # {{project_name}}
@@ -61,6 +62,9 @@ To use {{project_name}}, follow these steps:
 {{usage_example}}
 ```
 
+{{usage_notes}}
+<!-- slot: usage_notes = run commands, examples and an options reference users will find useful, from the repo's docs. -->
+
 <!-- block:contributing · fork steps with docs link -->
 ## 📫 Contributing to {{project_name}}
 
@@ -118,4 +122,4 @@ This project is under the {{license_name}} license. See the [LICENSE][license-ur
 [guide]: {{guide_url}}
 [gh-create-pr]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request
 [contributing]: CONTRIBUTING.md
-[license-url]: LICENSE
+[license-url]: {{license_file}}

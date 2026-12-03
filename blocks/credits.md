@@ -109,3 +109,28 @@ Full track. One `<td>` per contributor from the git history or the contributors 
 ````
 
 Full track. Resources the project used, as plain links; the acknowledgments variant adds a reason to each.
+
+## variant: credits-licence-note
+
+````markdown
+<!-- block:credits · credits with licence note -->
+## Credits
+
+This project was built from ideas and tools of other projects:
+
+- [{{project_1}}][credit-1]
+- [{{project_2}}][credit-2]
+- [{{project_3}}][credit-3]
+
+The content of [`{{adapted_path}}`][adapted-path] is adapted from [{{adapted_source}}][adapted-source], available under the [{{adapted_licence}}][adapted-licence] licence.
+
+[credit-1]: {{project_1_url}}
+[credit-2]: {{project_2_url}}
+[credit-3]: {{project_3_url}}
+[adapted-path]: {{adapted_path}}
+[adapted-source]: {{adapted_source_url}}
+[adapted-licence]: {{adapted_licence_url}}
+````
+
+Full track. iuricode's Credits section: linked projects and a note on the licence of adapted content.
+Delete the last paragraph when nothing in the repository is adapted from another source.

@@ -1,5 +1,6 @@
-<!-- README.full.md v0.1 · project track, full layout: the section set of othneildrew/Best-README-Template. Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each block you use; delete a section together with its marker and its back-to-top line. -->
+<!-- README.full.md v0.2 · project track, full layout: the section set of othneildrew/Best-README-Template. Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each block you use; delete a section together with its marker and its back-to-top line. -->
 <!-- Full-track caps, mirrored from blocks/INDEX.md (the normative source): 6 status badges · 12 built-with badges · 1 hero image · 10 non-hook blocks · 300 lines after assembly. -->
+<!-- slot: search and replace these slots across the file first: {{owner}}, {{repo}}, {{repo_url}}, {{project_name}}, {{one_sentence}}, {{docs_url}}, {{linkedin_username}}, {{social_handle}}, {{contact_name}}, {{contact_email}}, {{license_name}}, {{license_file}}. -->
 
 <!-- block:back-to-top · readme-top anchor -->
 <a id="readme-top"></a>
@@ -82,7 +83,7 @@ Here's why:
 * [![{{tech_1}}][tech-1-badge]][tech-1-url]
 * [![{{tech_2}}][tech-2-badge]][tech-2-url]
 * [![{{tech_3}}][tech-3-badge]][tech-3-url]
-<!-- slot: one line per major framework or library named in a manifest, 12 at most. Badge URLs: docs/BADGE-CATALOG.md. -->
+<!-- slot: one line per major framework or library named in a manifest, 12 at most. Badge URLs: docs/BADGE-CATALOG.md; a larger list: https://github.com/inttter/md-badges -->
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -101,15 +102,20 @@ Here's why:
 ### Installation
 
 1. {{setup_step_1}}
-2. Clone the repo
+2. Clone the repo and enter its directory
    ```sh
    git clone {{repo_url}}.git
+   cd {{repo}}
    ```
 3. {{install_step}}
    ```sh
    {{install_command}}
    ```
-4. Change git remote url to avoid accidental pushes to base project
+4. {{config_step}}
+   ```{{config_language}}
+   {{config_line}}
+   ```
+5. Change git remote url to avoid accidental pushes to base project
    ```sh
    git remote set-url origin {{your_fork_url}}
    git remote -v # confirm the changes
@@ -134,7 +140,7 @@ _For more examples, please refer to the [Documentation][docs]_
 - [ ] {{open_item_2}}
     - [ ] {{nested_item_1}}
 
-See the [open issues][issues-open] for a full list of proposed features (and known issues).
+See the [open issues][issues-url] for a full list of proposed features (and known issues).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -182,7 +188,7 @@ Project Link: [{{repo_url}}][project-link]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- Reference links: every Markdown link URL in this file is declared once, here. -->
+<!-- Reference links: every Markdown link URL in this file is declared once, here. Syntax: https://www.markdownguide.org/basic-syntax/#reference-style-links -->
 [contributors-shield]: https://img.shields.io/github/contributors/{{owner}}/{{repo}}.svg?style=for-the-badge
 [contributors-url]: {{repo_url}}/graphs/contributors
 [forks-shield]: https://img.shields.io/github/forks/{{owner}}/{{repo}}.svg?style=for-the-badge
@@ -204,7 +210,6 @@ Project Link: [{{repo_url}}][project-link]
 [tech-3-badge]: https://img.shields.io/badge/{{tech_3_label}}-{{tech_3_color}}?style=for-the-badge&logo={{tech_3_logo}}&logoColor={{tech_3_logo_color}}
 [tech-3-url]: {{tech_3_url}}
 [docs]: {{docs_url}}
-[issues-open]: {{repo_url}}/issues
 [contact-social]: {{social_profile_url}}
 [project-link]: {{repo_url}}
 [res-1]: {{resource_1_url}}
