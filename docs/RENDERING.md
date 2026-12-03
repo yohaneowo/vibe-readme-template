@@ -18,14 +18,9 @@ Nothing here was confirmed by rendering test pages on GitHub.
 | The GFM tagfilter extension filters `title`, `textarea`, `style`, `xmp`, `iframe`, `noembed`, `noframes`, `script` and `plaintext`. | [GFM spec, 6.11 Disallowed Raw HTML (extension)][gfm] |
 | AGENTS.md lives at the repository root; nested files are allowed and the closest one to the edited file takes precedence. | [agents.md][agentsmd] |
 | Codex concatenates AGENTS.md files from the project root down to the current directory and stops at `project_doc_max_bytes`, 32 KiB by default. | [OpenAI Codex docs: AGENTS.md][codex] |
-| Claude Code reads AGENTS.md directly only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it; this needs v2.1.277 or later. A CLAUDE.md that imports AGENTS.md includes it. | [Claude Code docs: memory, "AGENTS.md"][claude] |
+| By default, Claude Code reads AGENTS.md only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it. The "Project instructions" setting `claude-md-and-agents-md` makes it read both. Reading AGENTS.md directly needs v2.1.277 or later and is unavailable in some sessions, which read CLAUDE.md files only. A CLAUDE.md that imports AGENTS.md includes it. | [Claude Code docs: memory, "AGENTS.md"][claude] |
 | llms.txt is a proposal for a file that helps agents use a website. | [llmstxt.org][llms] |
-
-## Partly verified
-
-| Behaviour | Source and gap |
-| --- | --- |
-| `<source media="(prefers-color-scheme: dark)">` inside `<picture>` switches the image by the reader's theme. | Described in the [GitHub Changelog entry of 2022-05-19][changelog], labelled Beta. The current docs page confirms `<picture>` but no longer shows the theme example. |
+| `<picture>` with `<source media="(prefers-color-scheme: dark)">` shows a different image for light and dark mode; the `<img>` inside is the fallback when no source matches. | [GitHub Docs: Quickstart for writing on GitHub, "Adding an image to suit your visitors"][quickstart]; generally available since the [GitHub Changelog entry of 2022-08-15][changelog] |
 
 ## Not verified
 
@@ -47,4 +42,5 @@ Nothing here was confirmed by rendering test pages on GitHub.
 [codex]: https://learn.chatgpt.com/docs/agent-configuration/agents-md
 [claude]: https://code.claude.com/docs/en/memory#agents-md
 [llms]: https://llmstxt.org/
-[changelog]: https://github.blog/changelog/2022-05-19-specify-theme-context-for-images-in-markdown-beta/
+[quickstart]: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github
+[changelog]: https://github.blog/changelog/2022-08-15-specify-theme-context-for-images-in-markdown-ga/
