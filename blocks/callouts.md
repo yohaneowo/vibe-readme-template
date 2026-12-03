@@ -38,3 +38,40 @@
 ````
 
 Alerts sit at the top level of the document, never inside `<details>`, a list or a table.
+
+## variant: tip
+
+````markdown
+<!-- block:callouts · tip -->
+> [!TIP]
+> {{tip_sentence}}
+````
+
+## variant: important
+
+````markdown
+<!-- block:callouts · important -->
+> [!IMPORTANT]
+> {{important_sentence}}
+````
+
+## variant: collapsed-section
+
+`````markdown
+<!-- block:callouts · collapsed section -->
+<details>
+
+<summary>{{summary_label}}</summary>
+
+### {{inner_heading}}
+
+{{inner_text}}
+
+```{{lang}}
+{{inner_code}}
+```
+
+</details>
+`````
+
+Keep the blank line after `</summary>` and the one before `</details>`, as the source does.

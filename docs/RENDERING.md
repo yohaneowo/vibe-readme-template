@@ -14,6 +14,7 @@ Nothing here was confirmed by rendering test pages on GitHub.
 | GitHub builds an outline from section headings. A README is taken from `.github/`, then the root, then `docs/`. Content beyond 500 KiB is truncated. Relative links and image paths are rewritten for the branch being viewed. | [GitHub Docs: About the repository README file][readme] |
 | A workflow status badge has the URL `https://github.com/OWNER/REPOSITORY/actions/workflows/WORKFLOW-FILE/badge.svg`. | [GitHub Docs: Adding a workflow status badge][badge] |
 | Mermaid diagrams render from a fenced code block with the `mermaid` language identifier, in Markdown files among other places. | [GitHub Docs: Creating diagrams][diagrams] |
+| GeoJSON or TopoJSON inside a fenced code block with the `geojson` or `topojson` identifier renders as an interactive map; diagram rendering is available in Markdown files. | [GitHub Docs: Creating diagrams][diagrams] |
 | GitHub sanitises rendered HTML and removes `script` tags, inline styles, and `class` or `id` attributes. | [github/markup README][markup] |
 | The GFM tagfilter extension filters `title`, `textarea`, `style`, `xmp`, `iframe`, `noembed`, `noframes`, `script` and `plaintext`. | [GFM spec, 6.11 Disallowed Raw HTML (extension)][gfm] |
 | AGENTS.md lives at the repository root; nested files are allowed and the closest one to the edited file takes precedence. | [agents.md][agentsmd] |
@@ -24,12 +25,34 @@ Nothing here was confirmed by rendering test pages on GitHub.
 
 ## Not verified
 
-- That `align`, `width`, `height`, `<kbd>` and `<sub>` survive GitHub's sanitiser. GitHub publishes no allowlist; they are widely used in practice.
+- That `align`, `width`, `height`, `<kbd>`, `<sub>`, `<b>`, `<strong>`, `<code>`, `<ol>`, `<ul>`, `<li>` and `<table>` markup survive GitHub's sanitiser. GitHub publishes no allowlist; they are widely used in practice.
+- That the back-to-top anchor works. The github/markup README says `id` attributes are removed. Observed on 2026-12-03: GitHub's
+  REST API returned the rendered README of othneildrew/Best-README-Template with `<a id="user-content-readme-top"></a>` and
+  `(<a href="#readme-top">back to top</a>)` inside `<p align="right" dir="auto">`. No GitHub page documents the `user-content-` prefix or the jump.
 - That relative paths inside raw HTML `src` and `srcset` attributes are rewritten like Markdown image paths.
 - Size or node limits for Mermaid diagrams.
 - How Cursor, GitHub Copilot, Gemini CLI or other coding agents load AGENTS.md.
 - Whether any coding agent reads a llms.txt file at a repository root.
 - How npm, PyPI, crates.io, Docker Hub and editor marketplaces render any of these constructs.
+- That the third-party hosts below stay available. They are live services outside GitHub; an image from a host that is down does not render.
+
+## Third-party hosts
+
+Each host on the allow-list in `blocks/INDEX.md` rule 5, with the response to one request on 2026-12-03.
+
+| Host | Request | Response |
+| --- | --- | --- |
+| `img.shields.io` | `/github/stars/othneildrew/Best-README-Template.svg?style=for-the-badge` | 200, SVG |
+| `zenodo.org/badge` | `/DOI/10.5281/zenodo.1234.svg` | 200, SVG |
+| `github-stats-extended.vercel.app` | `/api?username=octocat`, `/api/top-langs/?username=octocat` | 200, SVG |
+| `streak-stats.demolab.com` | `/?user=iuricode&theme=dark&hide_border=false` | 200, SVG |
+| `komarev.com` | `/ghpvc/?username=iuricode&color=006bed` | 200, SVG |
+| `contrib.rocks` | `/image?repo=othneildrew/Best-README-Template` | 200, SVG |
+| `github.com` | `/iuricode.png` | 200, PNG after redirect |
+| `raw.githubusercontent.com` | `/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/react/react.png` | 200, PNG |
+
+The source repositories load stats cards from the public github-readme-stats instance on Vercel. On 2026-12-03 it answered 503 with
+`X-Vercel-Error: DEPLOYMENT_PAUSED`, so the kit uses GitHub-Stats-Extended, a fork whose [README][gse] says that migrating needs only a change of domain.
 
 [basic]: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
 [collapsed]: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections
@@ -44,3 +67,4 @@ Nothing here was confirmed by rendering test pages on GitHub.
 [llms]: https://llmstxt.org/
 [quickstart]: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github
 [changelog]: https://github.blog/changelog/2022-08-15-specify-theme-context-for-images-in-markdown-ga/
+[gse]: https://github.com/stats-organization/github-stats-extended#migration-from-github-readme-stats

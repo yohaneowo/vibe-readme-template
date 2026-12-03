@@ -9,7 +9,7 @@ Each fact about a project has one home. This table says which file owns it.
 | Must not contain | Build internals, code style, test matrices, agent rules | Marketing copy, screenshots, anything a person needs to evaluate the project | Rules for contributors; anything not published on the site |
 | How it is found | GitHub shows it from .github/, root or docs/ | Root file; nested files, nearest wins. Codex: root to cwd, 32 KiB default cap. Claude Code: see the bridge rule | By URL on the website. Not assumed to be read from a repo |
 | Required | Yes | Yes, once the project has rules worth writing | No. Only when a docs site exists; it lives with the site |
-| Size discipline | <= 180 lines | Under the 32 KiB Codex default; split into nested files past that | Links, not content |
+| Size discipline | <= 180 lines on the lean track, <= 300 on the full track (blocks/INDEX.md) | Under the 32 KiB Codex default; split into nested files past that | Links, not content |
 
 ## Rules
 

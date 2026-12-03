@@ -50,3 +50,42 @@ Without theme switching the reader sees the `<img>` file only; see docs/RENDERIN
 ````
 
 Replaces everything from the hero marker through the nav-link row.
+
+## variant: centered-logo-links
+
+````markdown
+<!-- block:hero · centered logo and links -->
+<br />
+<div align="center">
+  <a href="{{repo_url}}">
+    <img src="{{logo_path}}" alt="Logo" width="80" height="80">
+  </a>
+
+  <h3 align="center">{{project_name}}</h3>
+
+  <p align="center">
+    {{one_sentence}}
+    <br />
+    <a href="{{docs_url}}"><strong>Explore the docs »</strong></a>
+    <br />
+    <br />
+    <a href="{{demo_url}}">View Demo</a>
+    &middot;
+    <a href="{{repo_url}}/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
+    &middot;
+    <a href="{{repo_url}}/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
+  </p>
+</div>
+````
+
+Full track. Replaces the core hero, including its `<div align="center">`. The logo is a committed file.
+The `template=` names must match files in .github/ISSUE_TEMPLATE; otherwise delete `&template=...` from both links.
+
+## variant: title-only
+
+````markdown
+<!-- block:hero · title only -->
+# {{project_name}}
+````
+
+Full track. The sentence about the project then comes from an `about` block below the badges.

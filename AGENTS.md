@@ -12,17 +12,23 @@ node --test scripts/check.test.mjs
 ```
 
 Run all four from the repository root before you commit; each example runs in its own subshell. CI runs the same commands from `.github/workflows/check.yml`.
-`node scripts/check.mjs --readme <path>` checks a single project-track README outside this repository; profile READMEs are checked by reading.
+`node scripts/check.mjs --readme <path>` checks a single project-track README outside this repository against the lean caps; add `--track full`
+for a README built from a full template. Profile READMEs are checked by reading.
 
 ## Which file owns what
 
 | File | Owns | Rule |
 | --- | --- | --- |
 | `templates/README.core.md` | The project-track skeleton | <= 120 lines. Change only with a version bump in its first line. |
+| `templates/README.full.md`, `templates/README.full-tasks.md` | The full-track skeletons: the othneildrew and iuricode section sets | <= 220 lines each. Built only from block snippets. Version in the first line. |
 | `templates/PROFILE.core.md` | The profile-track skeleton | <= 40 lines. Same slot and comment conventions as the core. |
+| `templates/PROFILE.full.md` | The full profile skeleton: the seven iuricode profile styles | <= 220 lines. Built only from `profile` and `stats-cards` snippets. |
 | `agent/COMPOSE.md` | The composer contract | <= 45 lines. Every rule must be checkable against repository files. |
-| `blocks/INDEX.md` | The catalog: every block, its "include when" evidence and its caps | The normative source for caps and conditions. The core header, `agent/COMPOSE.md` and `scripts/check.mjs` mirror its numbers. |
-| `blocks/<id>.md` | Snippets for one block | 1 to 4 `## variant:` sections, one fenced snippet each, at most 3 note lines. No metadata. |
+| `blocks/INDEX.md` | The catalog: every block, its "include when" evidence, its caps, the track caps and the third-party host allow-list | The normative source for caps and conditions. The template headers, `agent/COMPOSE.md` and `scripts/check.mjs` mirror its numbers. |
+| `blocks/<id>.md` | Snippets for one block | 1 to 4 `## variant:` sections, or the number INDEX.md rule 10 gives that block; one fenced snippet each, at most 3 note lines. No metadata. |
+| `docs/BADGE-CATALOG.md` | Ready-made badge URLs, card themes and icon names | URLs copied unchanged from the source repositories; each section names its source. |
+| `docs/LEGACY-COVERAGE.md` | Where each othneildrew and iuricode pattern lives in the kit | One row per pattern; no empty cell. Update it when a block or template it names changes. |
+| `THIRD_PARTY_NOTICES.md` | Licence notices for adapted material | Keep in step with what the blocks adapt. |
 | `agent/SSOT.md` | The README / AGENTS.md / llms.txt boundary | Change the table and the rules together. |
 | `docs/RENDERING.md` | Which rendering behaviour is verified, with sources | A claim moves to "Verified" only with a source page that states it. |
 | `scripts/check.mjs` | Structural checks | Node standard library only. One output line per failure, as `file:line: message`. Its caps mirror `blocks/INDEX.md`. |
@@ -34,18 +40,19 @@ Run all four from the repository root before you commit; each example runs in it
 
 - Slots are `{{name}}`. Instructions are `<!-- slot: ... -->` comments. Block markers are `<!-- block:<id> ... -->`; the marker of each used block stays in a composed README, markers of unused blocks are deleted.
 - Markdown links are reference-style, defined once at the bottom of the file. Inside raw HTML attributes, write relative paths inline; URLs inside code blocks stay as they are.
-- Allowed HTML: `<div align="center">`, `<picture>`, `<source>`, `<img>` with `width` and `alt`, `<details>`, `<summary>`, `<kbd>`, `<sub>`.
-  Never `style`, `class`, `id`, `<script>` or `<iframe>`.
+- Allowed HTML: the list in rule 8 of `blocks/INDEX.md`. Never `style`, `class`, `<script>` or `<iframe>`; never `id` except `<a id="readme-top"></a>`.
 - Wording in public files: plain statements. Do not use fast, powerful, seamless, robust, modern, simple, easy,
   revolutionary, blazing or cutting-edge as claims. No emoji in headings, no exclamation marks, no "Welcome to".
+  Snippets and full templates that reproduce an emoji-heading style are the exception; they say the emoji stay only on request.
 - Output pasted into any README or DECISIONS.md must come from a run you observed.
 - All files in English, LF line endings (`.gitattributes`).
 
 ## Off limits
 
 - Do not add a runtime dependency to `scripts/check.mjs` or to the examples.
-- Do not add images that are not committed to the repository, or hotlinked widgets other than badges.
-- Do not raise a cap to make the check pass. Change the content, or change the cap in `blocks/INDEX.md` and in every file that mirrors it (the core header, `agent/COMPOSE.md`, `scripts/check.mjs`) in a separate pull request that says why.
+- Do not add images that are not committed to the repository, or hotlinked widgets other than badges and the hosts on the allow-list in `blocks/INDEX.md` rule 5.
+  A new host goes on that list, in `WIDGET_URLS` of `scripts/check.mjs` and in `docs/RENDERING.md`, in one pull request.
+- Do not raise a cap to make the check pass. Change the content, or change the cap in `blocks/INDEX.md` and in every file that mirrors it (the template headers, `agent/COMPOSE.md`, `scripts/check.mjs`) in a separate pull request that says why.
 
 ## Pull requests
 

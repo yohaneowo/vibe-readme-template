@@ -55,3 +55,12 @@ $ {{command}}
 ````
 
 For a recorded GIF or SVG file, use the single-image variant.
+
+## variant: html-image
+
+````markdown
+<!-- block:demo · HTML image -->
+<img src="{{image_path}}" alt="{{alt_text}}">
+````
+
+The image is a committed file; its path sits inline in `src`.

@@ -47,3 +47,65 @@ Funding options are listed in [.github/FUNDING.yml][funding].
 
 [funding]: .github/FUNDING.yml
 ````
+
+## variant: top-contributors-image
+
+````markdown
+<!-- block:credits · top contributors image -->
+### Top contributors:
+
+<a href="{{repo_url}}/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo={{owner}}/{{repo}}" alt="contrib.rocks image" />
+</a>
+````
+
+Full track. A live image from contrib.rocks, a third-party service; it goes at the end of the Contributing section.
+
+## variant: avatar-table
+
+````markdown
+<!-- block:credits · avatar table -->
+## Collaborators
+
+We thank the following people who contributed to this project:
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/{{login_1}}" title="{{name_1}} on GitHub">
+        <img src="https://github.com/{{login_1}}.png" width="100" alt="Photo of {{name_1}} on GitHub"/><br>
+        <sub>
+          <b>{{name_1}}</b>
+        </sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/{{login_2}}" title="{{name_2}} on GitHub">
+        <img src="https://github.com/{{login_2}}.png" width="100" alt="Photo of {{name_2}} on GitHub"/><br>
+        <sub>
+          <b>{{name_2}}</b>
+        </sub>
+      </a>
+    </td>
+  </tr>
+</table>
+````
+
+Full track. One `<td>` per contributor from the git history or the contributors graph; avatars come from github.com.
+
+## variant: resource-list
+
+````markdown
+<!-- block:credits · resource list -->
+## Acknowledgments
+
+* [{{resource_1}}][res-1]
+* [{{resource_2}}][res-2]
+* [{{resource_3}}][res-3]
+
+[res-1]: {{resource_1_url}}
+[res-2]: {{resource_2_url}}
+[res-3]: {{resource_3_url}}
+````
+
+Full track. Resources the project used, as plain links; the acknowledgments variant adds a reason to each.

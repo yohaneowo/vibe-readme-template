@@ -15,11 +15,15 @@
 
 ## What it does
 
-- [`templates/README.core.md`][core]: a project README skeleton with double-brace slots, instruction comments and block markers.
-- [`blocks/INDEX.md`][catalog]: a catalog of 10 blocks, each with the evidence it needs and its caps; snippets sit in one file per block.
-- [`agent/COMPOSE.md`][compose]: a 45-line contract a coding agent follows to inspect a repository, list facts with sources, pick blocks and fill the template into README.draft.md.
-- [`scripts/check.mjs`][check]: an optional Node.js script with no dependencies that checks project-track READMEs and fails on leftover slots, undefined or unused reference links, relative links to files that do not exist, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words.
-- [`templates/PROFILE.core.md`][profile-core] and [`blocks/profile.md`][profile-pack]: the same conventions for a GitHub profile README.
+- [`templates/README.core.md`][core]: a project README skeleton with double-brace slots, instruction comments and block markers. This is the lean track, the default.
+- [`templates/README.full.md`][full] and [`README.full-tasks.md`][full-tasks]: the full track, with the complete section sets of othneildrew/Best-README-Template and of iuricode/readme-template, built from the same blocks.
+- [`blocks/INDEX.md`][catalog]: a catalog of 19 blocks, each with the evidence it needs and its caps, plus the allow-list of third-party image hosts; snippets sit in one file per block, ready-made badge URLs in [`docs/BADGE-CATALOG.md`][badge-catalog].
+- [`agent/COMPOSE.md`][compose]: a 45-line contract a coding agent follows to inspect a repository, list facts with sources, pick a track and blocks and fill the template into README.draft.md.
+- [`scripts/check.mjs`][check]: an optional Node.js script with no dependencies that checks project-track READMEs and fails on leftover slots, undefined or unused reference links, relative links to files that do not exist, image hosts that are not allowed, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words. With `--track full` it applies the full-track caps instead: 6 status badges, 12 built-with badges, 10 non-hook blocks, 300 lines.
+- [`templates/PROFILE.core.md`][profile-core], [`templates/PROFILE.full.md`][profile-full] and [`blocks/profile.md`][profile-pack]: the same conventions for a GitHub profile README; the full template holds the seven iuricode profile styles.
+
+The full track adds blocks the lean track does not use: a collapsible table of contents, back-to-top links, built-with badges, a roadmap checklist, numbered contributing steps, a contact section, stats cards and maps.
+It also adds the six-badge shields row, the contributor image and avatar table, and emoji headings when you ask for them. [`docs/LEGACY-COVERAGE.md`][coverage] lists where each pattern of the two source templates lives.
 
 ## Quickstart
 
@@ -53,7 +57,7 @@ The agent writes README.draft.md and leaves README.md as it is. To check the dra
 ## Usage
 
 Read the draft, whether you or an agent wrote it, and replace README.md with it only when you are satisfied.
-The check is optional and needs Node.js; CI runs it on Node.js 22. Run it from your project directory and replace README.md once it reports 0 failures:
+The check is optional and needs Node.js; CI runs it on Node.js 22. Run it from your project directory, with `--track full` before `--readme` for a draft built from a full template, and replace README.md once it reports 0 failures:
 
 ```console
 $ node ../vibe-readme-template/scripts/check.mjs --readme README.draft.md
@@ -77,14 +81,16 @@ Two composed examples, each with its FACTS list and decision table: [`examples/`
 - The centered hero relies on `align` and `width` surviving GitHub's sanitiser, and the HTML image snippets on relative paths in `src` and `srcset` being rewritten. GitHub documents neither. If `align` is dropped, the hero renders left-aligned. Light/dark `<picture>` switching is documented. Details are in [docs/RENDERING.md][rendering].
 - Rendering outside github.com, for example on package registries or in editors, is not tested.
 - `scripts/check.mjs` does not validate heading anchors: a reference defined as `#quikstart` passes even if no such heading exists.
-- The caps (4 badges, 3 optional blocks, 180 lines) are defaults chosen by judgement. `scripts/check.mjs` enforces them only for the files it reads, and only the project-track caps: on a profile README it applies the project caps (4 badges, 180 lines) instead of the profile caps (6 badges, 60 lines).
+- Stats cards, the streak card, the visitor counter, avatars and the contributor image are live images from third-party services that can be unavailable. The public github-readme-stats instance the source templates use answered 503 when checked on 2026-12-03, so the kit uses [GitHub-Stats-Extended][gse], which documents how to run your own instance.
+- The back-to-top anchor relies on GitHub keeping `id="readme-top"`, which GitHub does not document; see [docs/RENDERING.md][rendering].
+- The caps of both tracks (lean: 4 badges, 3 optional blocks, 180 lines) are defaults chosen by judgement. `scripts/check.mjs` enforces them only for the files it reads, and only the project-track caps: on a profile README it applies the project caps (4 badges, 180 lines) instead of the profile caps (6 badges, 60 lines).
 - An agent chooses blocks by reading prose conditions in the catalog. A person should read its decision table before accepting the README.
 - A README may repeat up to three quickstart commands from AGENTS.md. The check does not compare such copies, and it does not confirm that a command exists in a manifest. This README repeats none: its commands are for adopting the kit, and AGENTS.md holds the commands for changing it.
 - Capturing command output means running the target repository's code; allow it only for code you trust. Load the kit by a pinned tag or commit, not a branch. The listed-word check covers English only.
 
 ## Status
 
-Preview (v0.1). The project track has a template, a contract, a catalog, a check script and two composed examples. The profile track has a template and a block pack, and no contract or example yet.
+Preview (v0.1). The project track has a lean and two full templates, a contract, a catalog, a check script and two composed lean examples. The profile track has a lean and a full template and a block pack, and no contract or example yet.
 
 ## Where things live
 
@@ -104,12 +110,13 @@ Issues and pull requests are welcome. Caps, the check commands and which file ow
 
 This kit learned from three earlier README template projects:
 
-- [othneildrew/Best-README-Template][ack-1]: a project README template.
+- [othneildrew/Best-README-Template][ack-1]: a project README template. Its section set is the full template `templates/README.full.md`.
 - [kautukkundan/Awesome-Profile-README-templates][ack-2]: a collection of profile README templates in folders by style.
-- [iuricode/readme-template][ack-3]: README templates for repositories and profiles in folders by topic.
+- [iuricode/readme-template][ack-3]: README templates for repositories and profiles in folders by topic. Its repository layout is `templates/README.full-tasks.md`, its profile styles are `templates/PROFILE.full.md`, its badge catalog is in `docs/BADGE-CATALOG.md`.
 
-Kept from that line of work: the centered hero, reference-style links, a badge row, a screenshot near the top, a snippet library with one folder or file per concern, and collapsible sections.
-Left out: the fork and pull request tutorial, a hand-written table of contents, back-to-top links, a manual roadmap checklist and hotlinked stat cards.
+Every pattern of othneildrew/Best-README-Template and iuricode/readme-template is available in its original form, as a block variant, a template or a catalog entry.
+Where the lean track takes a different approach (a text stack line, a contributors link, Planned rows in a features table), the original form sits next to it on the full track.
+[`docs/LEGACY-COVERAGE.md`][coverage] maps each pattern to its place in the kit; licence notices are in [`THIRD_PARTY_NOTICES.md`][notices].
 
 ## License
 
@@ -121,6 +128,13 @@ Left out: the fork and pull request tutorial, a hand-written table of contents, 
 [compose]: agent/COMPOSE.md
 [issues]: https://github.com/yohaneowo/vibe-readme-template/issues/new/choose
 [core]: templates/README.core.md
+[full]: templates/README.full.md
+[full-tasks]: templates/README.full-tasks.md
+[profile-full]: templates/PROFILE.full.md
+[badge-catalog]: docs/BADGE-CATALOG.md
+[coverage]: docs/LEGACY-COVERAGE.md
+[notices]: THIRD_PARTY_NOTICES.md
+[gse]: https://github.com/stats-organization/github-stats-extended
 [check]: scripts/check.mjs
 [profile-core]: templates/PROFILE.core.md
 [profile-pack]: blocks/profile.md
