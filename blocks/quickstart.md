@@ -64,7 +64,8 @@ docker run --rm {{image_name}}:{{image_tag}} {{run_args}}
 Paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
-Run `docker run --rm {{image_name}}:{{image_tag}} {{run_args}}` and show me the output.
+If the repo has an AGENTS.md, read it first.
+Then run `docker run --rm {{image_name}}:{{image_tag}} {{run_args}}` and show me the output.
 ```
 ````
 
@@ -87,7 +88,7 @@ Add this to the MCP configuration of your client:
 }
 ```
 
-Then ask your agent: "List the tools the {{server_name}} server provides."
+Then ask your agent: "If the repo has an AGENTS.md, read it first. Then list the tools the {{server_name}} server provides."
 <!-- slot: command and args are copied from the repo's own MCP setup docs or manifest. -->
 ````
 

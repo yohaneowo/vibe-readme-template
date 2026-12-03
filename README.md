@@ -18,7 +18,7 @@
 - [`templates/README.core.md`][core]: a project README skeleton with double-brace slots, instruction comments and block markers.
 - [`blocks/INDEX.md`][catalog]: a catalog of 10 blocks, each with the evidence it needs and its caps; snippets sit in one file per block.
 - [`agent/COMPOSE.md`][compose]: a 45-line contract a coding agent follows to inspect a repository, list facts with sources, pick blocks and fill the template into README.draft.md.
-- [`scripts/check.mjs`][check]: a Node script with no dependencies that checks project-track READMEs and fails on leftover slots, broken reference links, missing relative targets, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words.
+- [`scripts/check.mjs`][check]: a Node script with no dependencies that checks project-track READMEs and fails on leftover slots, undefined or unused reference links, relative links to files that do not exist, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words.
 - [`templates/PROFILE.core.md`][profile-core] and [`blocks/profile.md`][profile-pack]: the same conventions for a GitHub profile README.
 
 ## Quickstart
@@ -73,6 +73,7 @@ Two composed examples, each with its FACTS list and decision table: [`examples/`
 
 - The centered hero relies on `align` and `width` surviving GitHub's sanitiser, and the HTML image snippets on relative paths in `src` and `srcset` being rewritten. GitHub documents neither. If `align` is dropped, the hero renders left-aligned. Light/dark `<picture>` switching is documented. Details are in [docs/RENDERING.md][rendering].
 - Rendering outside github.com, for example on package registries or in editors, is not tested.
+- `scripts/check.mjs` does not validate heading anchors: a reference defined as `#quikstart` passes even if no such heading exists.
 - The caps (4 badges, 3 optional blocks, 180 lines) are defaults chosen by judgement. `scripts/check.mjs` enforces them only for the files it reads, and only the project-track caps: on a profile README it applies the project caps (4 badges, 180 lines) instead of the profile caps (6 badges, 60 lines).
 - An agent chooses blocks by reading prose conditions in the catalog. A person should read its decision table before accepting the README.
 - A README may repeat up to three quickstart commands from AGENTS.md. The check does not compare such copies, and it does not confirm that a command exists in a manifest. This README repeats none: its commands are for adopting the kit, and AGENTS.md holds the commands for changing it.

@@ -28,12 +28,15 @@ Requires Python 3.10 or later.
 
 **Run it yourself**
 
+This project is the `examples/lib-python` folder of the kit. From the root of a clone of the kit:
+
 ```sh
+cd examples/lib-python
 python -m pip install .
 python -c "from vercmp import compare, bump; print(compare('1.10.0', '1.9.0')); print(bump('1.2.3', 'minor'))"
 ```
 
-The second command prints:
+The last command prints:
 
 ```text
 1
@@ -46,7 +49,7 @@ Paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
 Clone https://github.com/yohaneowo/vibe-readme-template and set it up. If the repo has an AGENTS.md, read it first.
-Then run the Quickstart in examples/lib-python/README.md and show me the output of `python -m unittest`.
+Then run the Quickstart in examples/lib-python/README.md from the clone root and show me the output of `python -m unittest` run in examples/lib-python.
 ```
 
 ## Usage

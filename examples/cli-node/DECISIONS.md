@@ -13,8 +13,8 @@ The repository is this directory. Files above it that apply here are named with 
 | Purpose: count lines, words and characters in text files | package.json:4 |
 | Install command: none; there are no dependencies | package.json (no `dependencies` field) |
 | Run command: `node tally.mjs <file ...>`; standard input when no file is given | tally.mjs:19, tally.mjs:22-23 |
-| Quickstart command `node tally.mjs package.json` | observed: `node tally.mjs package.json` printed `     16      35     283 package.json` |
-| Verify command: `npm test`, which runs `node --test` | package.json:10, ../../.github/workflows/check.yml:24 |
+| Quickstart commands `cd examples/cli-node` and `node tally.mjs package.json`, from the root of a clone of the kit | observed: in a fresh clone of the kit, `node tally.mjs package.json` run in examples/cli-node printed `     16      35     283 package.json` |
+| Verify command: `npm test` in this directory, which runs `node --test` | package.json:10, ../../.github/workflows/check.yml:23-24 |
 | Runtime: Node.js >= 20 | package.json:13 |
 | License: MIT; copyright holder yohaneowo | package.json:15, ../../LICENSE:1-3 |
 | CI workflow: `check.yml` is configured to run `npm test` in this directory | ../../.github/workflows/check.yml:22-24 |

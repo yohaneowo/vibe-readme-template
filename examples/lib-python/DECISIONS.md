@@ -11,10 +11,10 @@ The repository is this directory. Files above it that apply here are named with 
 | --- | --- |
 | Name is `vercmp` | pyproject.toml:6 |
 | Purpose: parse, compare, bump and format MAJOR.MINOR.PATCH version strings | pyproject.toml:8, vercmp.py:1 |
-| Install command: `python -m pip install .` | observed: `python -m pip install .` ended with `Successfully installed vercmp-0.1.0` (setuptools backend, pyproject.toml:1-3) |
+| Install command: `python -m pip install .` in this directory, after `cd examples/lib-python` from the root of a clone of the kit | observed: `python -m pip install .` run in examples/lib-python ended with `Successfully installed vercmp-0.1.0` (setuptools backend, pyproject.toml:1-3) |
 | Run command: import `compare` and `bump` from `vercmp` | vercmp.py:11 (`__all__`) |
-| Quickstart command `python -c "from vercmp import compare, bump; print(compare('1.10.0', '1.9.0')); print(bump('1.2.3', 'minor'))"` | observed: printed `1` and `1.3.0` |
-| Verify command: `python -m unittest` (standard library discovery of `test_*.py`) | ../../.github/workflows/check.yml:38 |
+| Quickstart command `python -c "from vercmp import compare, bump; print(compare('1.10.0', '1.9.0')); print(bump('1.2.3', 'minor'))"` | observed: run in examples/lib-python, printed `1` and `1.3.0` |
+| Verify command: `python -m unittest` in this directory (standard library discovery of `test_*.py`) | ../../.github/workflows/check.yml:37-38 |
 | Runtime: Python >= 3.10 | pyproject.toml:9 |
 | License: MIT; copyright holder yohaneowo | pyproject.toml:10, ../../LICENSE:1-3 |
 | CI workflow: `check.yml` is configured to run `python -m unittest` here on Python 3.10 and 3.13 | ../../.github/workflows/check.yml:30, :38 |
@@ -43,8 +43,9 @@ The repository is this directory. Files above it that apply here are named with 
 
 ## Output observed
 
-On 2026-12-03, `python -m pip install .` was run in a fresh virtual environment on Python 3.11.0 (Windows). The
-`python -c` line and the Usage snippet were run from outside this directory, so they used the installed package.
+On 2026-12-03, the Quickstart was run as written from the root of a fresh clone of the kit, in a fresh virtual
+environment on Python 3.11.0 (Windows): `python -m pip install .` and the `python -c` line ran in this directory.
+The Usage snippet was run from outside this directory, so it used the installed package.
 `python -m unittest` was run in this directory and passed 6 tests.
 
 ## Not confirmed by running
