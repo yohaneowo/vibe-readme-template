@@ -1,13 +1,13 @@
 <div align="center">
 
-<!-- block:hero · default is text-only. Use a blocks/hero.md variant only if a logo or banner file exists in the repo. -->
+<!-- block:hero · the core text is the default variant (text-only). A blocks/hero.md variant replaces everything from this marker through the nav-link row; use one only if a logo or banner file exists in the repo. -->
 # vercmp
 
 **A Python library that parses, compares, bumps and formats MAJOR.MINOR.PATCH version strings.**
 
 [Quickstart][quickstart] · [Report a bug][issues]
 
-<!-- block:badges · max 4, one row. Each reports a live fact about this repo. Delete any you cannot back. -->
+<!-- block:badges · the core lines are the default variant. A blocks/badges.md variant replaces this marker and the badge lines. Max 4, one row. Each reports a live fact about this repo. Delete any you cannot back. -->
 [![CI][ci-badge]][ci-url]
 [![License][license-badge]][license-url]
 
@@ -23,6 +23,7 @@ Pre-release and build suffixes such as `1.2.3-rc.1` are not supported.
 
 ## Quickstart
 
+<!-- block:quickstart · the core text down to the next heading is the default variant. A blocks/quickstart.md variant replaces everything from this marker to the next heading. -->
 Requires Python 3.10 or later.
 
 **Run it yourself**
@@ -41,7 +42,6 @@ The second command prints:
 
 **Or hand it to a coding agent**
 
-<!-- block:quickstart · swap in an MCP or CLI variant from blocks/quickstart.md only if the repo ships one. -->
 Paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
@@ -77,11 +77,11 @@ More examples: [`test_vercmp.py`][tests]
 | Target | Versions | Source |
 | --- | --- | --- |
 | Python, declared | 3.10 or later | [`pyproject.toml`][pyproject] |
-| Python, tested in CI | 3.10 and 3.13 | [`check.yml`][workflow] |
+| Python, configured in CI | 3.10 and 3.13 | [`check.yml`][workflow] |
 
 ## Status
 
-Version 0.1.0 (pyproject.toml). A fixture of the vibe-readme-template kit; its tests run in the kit's CI workflow.
+Version 0.1.0 (pyproject.toml). A fixture of the vibe-readme-template kit; its tests are configured in the kit's CI workflow.
 
 ## Where things live
 
@@ -98,7 +98,7 @@ Issues and pull requests are welcome. Rules for changes are in [AGENTS.md][agent
 
 [MIT][license-url] © yohaneowo
 
-<!-- Reference links: every URL in this file is declared once, here. -->
+<!-- Reference links: every Markdown link URL in this file is declared once, here. -->
 [quickstart]: #quickstart
 [issues]: https://github.com/yohaneowo/vibe-readme-template/issues/new/choose
 [tests]: test_vercmp.py

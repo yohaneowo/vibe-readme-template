@@ -1,13 +1,13 @@
 <div align="center">
 
-<!-- block:hero · default is text-only. Use a blocks/hero.md variant only if a logo or banner file exists in the repo. -->
+<!-- block:hero · the core text is the default variant (text-only). A blocks/hero.md variant replaces everything from this marker through the nav-link row; use one only if a logo or banner file exists in the repo. -->
 # tally-cli
 
 **A command-line tool that counts lines, words and characters in text files or standard input.**
 
 [Quickstart][quickstart] · [Report a bug][issues]
 
-<!-- block:badges · max 4, one row. Each reports a live fact about this repo. Delete any you cannot back. -->
+<!-- block:badges · the core lines are the default variant. A blocks/badges.md variant replaces this marker and the badge lines. Max 4, one row. Each reports a live fact about this repo. Delete any you cannot back. -->
 [![CI][ci-badge]][ci-url]
 [![License][license-badge]][license-url]
 
@@ -18,10 +18,11 @@
 - Prints lines, words and characters for each file named on the command line.
 - Adds a `total` row when more than one file is given.
 - Reads standard input when no file is given.
-- Counts characters as Unicode code points, so an emoji counts as one character.
+- Counts characters as Unicode code points, so a one-code-point character such as U+1F600 counts as one character.
 
 ## Quickstart
 
+<!-- block:quickstart · the core text down to the next heading is the default variant. A blocks/quickstart.md variant replaces everything from this marker to the next heading. -->
 Requires Node.js 20 or later. There are no dependencies to install.
 
 **Run it yourself**
@@ -38,7 +39,6 @@ You should see:
 
 **Or hand it to a coding agent**
 
-<!-- block:quickstart · swap in an MCP or CLI variant from blocks/quickstart.md only if the repo ships one. -->
 Paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
@@ -59,7 +59,7 @@ More examples: [`tally.test.mjs`][tests]
 
 ## Status
 
-Version 0.1.0 (package.json). A fixture of the vibe-readme-template kit; its tests run in the kit's CI workflow.
+Version 0.1.0 (package.json). A fixture of the vibe-readme-template kit; its tests are configured in the kit's CI workflow.
 
 ## Where things live
 
@@ -76,7 +76,7 @@ Issues and pull requests are welcome. Rules for changes are in [AGENTS.md][agent
 
 [MIT][license-url] © yohaneowo
 
-<!-- Reference links: every URL in this file is declared once, here. -->
+<!-- Reference links: every Markdown link URL in this file is declared once, here. -->
 [quickstart]: #quickstart
 [issues]: https://github.com/yohaneowo/vibe-readme-template/issues/new/choose
 [tests]: tally.test.mjs
