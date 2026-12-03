@@ -15,7 +15,7 @@ If you have a suggestion that would make this better, fork the repo and create a
 5. Open a Pull Request
 ````
 
-Replaces the core Contributing section. Keep the label name only if the repository has an "enhancement" label.
+Goes where the full templates put Contributing (blocks/INDEX.md, override 4); not for a lean README. Keep the label name only if the repository has an "enhancement" label.
 
 ## variant: fork-steps-docs-link
 

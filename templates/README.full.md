@@ -12,7 +12,7 @@
 [![Issues][issues-shield]][issues-url]
 [![License][license-shield]][license-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
-<!-- slot: delete a badge, and its two definitions, that has no live source for this repository. -->
+<!-- slot: keep or delete each badge by the evidence its class needs (blocks/INDEX.md, override 2): a status badge needs a live source in this repository, the LinkedIn badge an account the owner names. Delete a badge without that evidence, and its two definitions. -->
 
 <!-- block:hero · centered logo and links -->
 <br />

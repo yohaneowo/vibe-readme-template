@@ -312,8 +312,9 @@ function images(masked, defs) {
 // The anchor of the back-to-top block, in its two variants; allowed on the full track only (blocks/INDEX.md, override 7).
 const README_TOP = /<a (?:id|name)="readme-top"><\/a>/g;
 
-// Disallowed HTML, line by line (as on the lean track from the start) and in tags that span lines.
-function checkHtml(file, lines, { allowTop = true } = {}) {
+// Disallowed HTML, line by line (as on the lean track from the start) and in tags that span lines. allowTop is set only
+// for full-track files: README.full*.md, blocks/back-to-top.md and READMEs checked with --track full.
+function checkHtml(file, lines, { allowTop = false } = {}) {
   const reported = new Set();
   const report = (index, msg) => {
     if (reported.has(`${index}:${msg}`)) return;
@@ -516,7 +517,7 @@ function checkMirror(file, re, cap, what) {
 // the block's kind is full, or its first note line starts with "Full track" or "Full profile".
 function checkBlockFile(file, id, kind, leanDefs) {
   const lines = read(file);
-  checkHtml(file, lines);
+  checkHtml(file, lines, { allowTop: id === 'back-to-top' });
   let variants = 0;
   let i = 0;
   // Before the first variant: blank lines and one "# <id>" title only.
@@ -610,17 +611,17 @@ function checkRepo() {
   for (const t of PROFILE_STYLES) checkLineCap(p('templates', t), CAPS.fullTemplateLines);
 
   // Templates: every reference link defined and used.
-  const templateDefs = (names) => {
+  const templateDefs = (names, { allowTop = false } = {}) => {
     const all = new Set();
     for (const t of names) {
       if (!existsSync(p('templates', t))) continue;
-      checkHtml(p('templates', t), read(p('templates', t)));
+      checkHtml(p('templates', t), read(p('templates', t)), { allowTop });
       for (const label of checkRefs(p('templates', t), maskCode(read(p('templates', t)))).keys()) all.add(label);
     }
     return all;
   };
   const coreDefs = templateDefs(['README.core.md']);
-  templateDefs(FULL_TEMPLATES);
+  templateDefs(FULL_TEMPLATES, { allowTop: true });
   const profileDefs = templateDefs(['PROFILE.core.md']);
   templateDefs(['PROFILE.full.md', ...PROFILE_STYLES]);
 

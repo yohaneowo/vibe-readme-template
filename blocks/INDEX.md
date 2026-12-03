@@ -33,45 +33,52 @@ Block files under `blocks/` hold snippets and nothing else. Ready-made badge URL
     links used and defined and no URL defined under two labels, relative link targets in Markdown links, in reference
     definitions and in `src`, `href` and `srcset` values written on one line, image hosts per track, badge counts per class
     and track, hero images that are files in the repository, live widgets, optional and non-hook block counts, block markers
-    of the wrong track or of the profile pack, the back-to-top anchor, back-to-top links per section (counted once per line), disallowed
-    HTML, listed words and line caps. Everything else is checked by reading: "include when" evidence, sentence and nav-link
-    counts, rendered sizes, one badge style per row, roadmap and table row caps, wording rules other than the listed words,
-    the table-of-contents entries, and every profile cap. The script does not catch every form of a cap; these are checked
-    by reading too: a `src=` and its file name split over two lines; the pinned commit of a skill-icon URL; remote images in
-    a hero, such as two avatars; badges shown through `<picture>` or `srcset` only, which are not counted; a label defined
-    twice with the same URL; `<video>` elements; a back-to-top link without its anchor; two back-to-top links on one line.
+    of the wrong track or of the profile pack, the back-to-top anchor, back-to-top links per section (counted once per line),
+    the `<script>`, `<iframe>` and `<style>` elements and the `style`, `class` and `id` attributes on any tag (on the full
+    track except the anchor of override 7), listed words and line caps. Everything else is checked by reading: any other
+    element or attribute outside rule 7 (on the full track, override 7), such as a bare `<h3>` or `<ol>` in a lean README;
+    "include when" evidence, sentence and nav-link counts, rendered sizes, one badge style per row, roadmap and table row
+    caps, wording rules other than the listed words, the table-of-contents entries, and every profile cap. The script does
+    not catch every form of a cap; these are checked by reading too: a `src=` and its file name split over two lines; the
+    pinned commit of a skill-icon URL; remote images in a hero, such as two avatars; a badge shown only as a `srcset`
+    candidate of a `<source>` element, whose host is checked but which is not counted (an `<img>` is counted once when it
+    has a `src`, and once per `srcset` URL when it has none); a label defined twice with the same URL; `<video>` elements;
+    a back-to-top link without its anchor; two back-to-top links on one line.
 
 ## Legacy Compatibility Overrides
 
 These overrides apply only to a README built explicitly on the full track: from `templates/README.full.md`,
 `templates/README.full-tasks.md`, `templates/PROFILE.full.md` or a file in `templates/profile-styles/`, or in the collection
-layout of override 5, and checked with `scripts/check.mjs --track full --readme <file>`. They never apply to a README built
+layout of override 5. A full-track project README is checked with `scripts/check.mjs --track full --readme <file>`; a full
+profile is checked by reading (override 12), not with that command. They never apply to a README built
 from `templates/README.core.md` or `templates/PROFILE.core.md`; those follow the global rules, the catalog and
 `agent/COMPOSE.md` as written. Each override names the rule it replaces; everything it does not name still applies.
 
-1. Track and caps. Overrides global rules 1 and 2. The full track is used only when the user asks for it, with
-   `templates/README.full.md`, `templates/README.full-tasks.md` or the collection layout (override 5); any block except
-   `profile` may be used, including blocks of kind `full`. A full template's own text counts as the default variant of each
-   hook and block it contains, and of its own sections (Usage, License).
+1. Track and caps. Overrides global rules 1 and 2 and `agent/COMPOSE.md` rule 6. The full track is used only when the user
+   asks for it, with `templates/README.full.md`, `templates/README.full-tasks.md` or the collection layout (override 5); any
+   block except `profile` may be used, including blocks of kind `full`. A full template's own text counts as the default
+   variant of each hook and block it contains, and of its own sections (Usage, License).
    Full track: at most 6 status badges, 12 built-with badges, 5 social or contact badges, 10 non-hook blocks and 300 lines per README.
-   Non-hook blocks are counted by distinct id, so `credits` used twice counts once.
+   Non-hook blocks are counted by distinct id, so `credits` used twice counts once. In place of the cap of 3 in
+   `agent/COMPOSE.md` rule 6, optional blocks count toward these 10; each still needs a FACTS line that meets its "include when".
 2. Badge classes. Overrides the badges row (evidence; "<= 4; one row; one style; no static or vanity badges"), the badge
    sentence of global rule 4 and `agent/COMPOSE.md` rule 16 ("every badge URL points at this repo"). Three classes, counted
    apart, each with its cap in override 1:
    - Status badges report a fact about this repository: workflow, package, licence, DOI, contributors, forks, stars, issues,
      pull requests, size, languages, and the static PRs-welcome badge that links CONTRIBUTING.md. Each points at this
      repository or a file in it. One row, one style. Every badge that is neither of the classes below is a status badge.
-   - Technology badges name a framework, library or tool and sit in a `built-with` block (on a profile, a skills section).
-     Each names a technology from a manifest and links its project page. One style.
+   - Technology badges name a framework, library or tool and sit in a `built-with` block (for a profile skills section, see
+     override 12). Each names a technology from a manifest and links its project page. One style.
    - Social or contact badges name the owner's account or a way to reach the owner: LinkedIn, email, followers, the
      contact rows of the profile styles. They point at that account, not at this repository; one may sit in the status row,
      as LinkedIn does in `badges · project shields`. `scripts/check.mjs` counts a badge as social or contact when its link
      starts with `mailto:` or goes to linkedin.com, twitter.com, x.com, facebook.com, instagram.com, wa.me or a GitHub user
      page (`https://github.com/<login>`), or when its image is a followers badge (`img.shields.io/github/followers/`).
-3. Image hosts. Overrides global rule 4. Besides the badge hosts, these third-party services, which can be unavailable or
-   change without notice. Live widgets, which change with the data they show: `github-stats-extended.vercel.app` (stats and
-   top-language cards), `streak-stats.demolab.com` (streak card), `komarev.com/ghpvc` (visitor counter), `contrib.rocks/image`
-   (contributor image). Fixed images, not counted as widgets: `github.com/<login>.png` (avatars and organisation logos),
+3. Image hosts. Overrides global rule 4 and `agent/COMPOSE.md` rule 10. Besides files in the repository and the badge hosts,
+   images may come from these third-party services, which can be unavailable or change without notice. Live widgets, which
+   change with the data they show: `github-stats-extended.vercel.app` (stats and top-language cards),
+   `streak-stats.demolab.com` (streak card), `komarev.com/ghpvc` (visitor counter), `contrib.rocks/image` (contributor
+   image). Fixed images, not counted as widgets: `github.com/<login>.png` (avatars and organisation logos),
    `raw.githubusercontent.com/github/explore/` at a pinned commit (skill icons). No other host.
 4. Placement. Overrides global rule 5 for the two full templates. Blocks sit where the full template puts them. A block the
    template has no place for goes after Usage (`README.full.md`) or after the Using section (`README.full-tasks.md`), each
@@ -118,7 +125,10 @@ from `templates/README.core.md` or `templates/PROFILE.core.md`; those follow the
     `templates/PROFILE.full.md` or a file in `templates/profile-styles/`: <= 120 lines, <= 30 badges, <= 4 live widgets.
     Badges are `img.shields.io` images: skill, contact and static badges. Live widgets are the images override 3 lists as
     such; skill icons and avatars do not count. It uses the `profile` pack and the `stats-cards` block; no other project
-    block. The contact row of `profile · contact badges` (iuricode `perfil/exemplo-06.md`, `style-06.md`) keeps the source's
+    block. Skill badges in a profile skills section, such as the 22 of `style-06.md`, follow this instead of the technology
+    badges of override 2: each names a technology the owner says they use, needs no manifest entry, and may be an image
+    without a link.
+    The contact row of `profile · contact badges` (iuricode `perfil/exemplo-06.md`, `style-06.md`) keeps the source's
     mix of flat-square badges and a social-style followers badge in one row. Checked by reading.
 13. Variant counts. Overrides global rule 9 for the blocks that carry the source variants.
     Variants per block file: at most 4, except badges 6, callouts 7, credits 8, demo 5, hero 6, profile 14, quickstart 6, stats-cards 6.
@@ -139,7 +149,7 @@ from `templates/README.core.md` or `templates/PROFILE.core.md`; those follow the
 | toc | full | Table of contents. Variants: collapsible `<details>` with a nested list, link list | The README has >= 5 `##` sections | 1 per README; one entry per kept heading; nesting one level |
 | back-to-top | full | A link back to the top at the end of each section. Variants: `id` anchor (the source's), `name` anchor | A `toc` block is used | 1 anchor; <= 1 link per `##` section |
 | about | full | What the project is. Variants: screenshot with reasons, blockquote intro | Screenshot variant: the image file exists. Intro: a description in the docs or manifest | 1 image; <= 5 reasons; intro <= 3 lines |
-| built-with | full | Major frameworks and libraries as linked technology badges | Each technology is named in a manifest | <= 12 badges, one style, counted apart from the status row |
+| built-with | full | Major frameworks and libraries as linked technology badges | Each technology is named in a manifest | <= 12 badges, one style; badge classes: override 2 |
 | roadmap | full | Planned and finished work as a task list. Variants: checklist with issue link, task checklist | Issues, milestones or a roadmap file in the repo | <= 12 items; nesting one level; issue links as override 9 says |
 | contributing | full | How to contribute. Variants: fork steps, fork steps with docs link, invitation, contributions welcome | The repo accepts pull requests: CONTRIBUTING.md, a PR template, or the owner says so | 5 steps; invitation and contributions welcome only if CONTRIBUTING.md exists |
 | contact | full | Who to contact and the project link | The owner supplies the contact details | 1 contact line plus the project link; an email address only if the owner chose to publish it |

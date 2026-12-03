@@ -548,3 +548,21 @@ test('the back-to-top anchor fails the lean track and passes the full track', ()
   assert.match(lean.out, /^README\.md:1: disallowed HTML attribute \(style, class or id\)$/m);
   assert.equal(checkFull(readme).status, 0);
 });
+
+test('the back-to-top anchor in the core README template fails the repository check', () => {
+  const r = checkRepoCopy({ 'templates/README.core.md': { from: /\n/, to: '\n<a id="readme-top"></a>\n' } });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^templates\/README\.core\.md:2: disallowed HTML attribute \(style, class or id\)$/m);
+});
+
+test('the back-to-top anchor in the core profile template fails the repository check', () => {
+  const r = checkRepoCopy({ 'templates/PROFILE.core.md': { from: /\n/, to: '\n<a id="readme-top"></a>\n' } });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^templates\/PROFILE\.core\.md:2: disallowed HTML attribute \(style, class or id\)$/m);
+});
+
+test('the back-to-top anchor in a lean snippet fails the repository check', () => {
+  const r = checkRepoCopy({ 'blocks/features.md': { from: /(<!-- block:features[^\n]*\n)/, to: '$1<a id="readme-top"></a>\n' } });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^blocks\/features\.md:\d+: disallowed HTML attribute \(style, class or id\)$/m);
+});

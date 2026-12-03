@@ -19,4 +19,4 @@
 ````
 
 One line per major framework or library named in a manifest; add-ons go under Acknowledgments.
-Copy each badge URL from docs/BADGE-CATALOG.md. These badges are counted apart from the status-badge row.
+Copy each badge URL from docs/BADGE-CATALOG.md. How these badges are counted: blocks/INDEX.md, override 2.
