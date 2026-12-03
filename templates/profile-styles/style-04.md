@@ -1,6 +1,6 @@
 <!-- style-04.md · full profile, iuricode/readme-template perfil/exemplo-04.md: work experience with organisation logos. Built from blocks/profile.md. -->
 <!-- Copy to README.md in the root of a public repository named after your GitHub user name: GitHub shows that file on your profile page. Fill every double-brace slot; delete every "slot:" comment. -->
-<!-- Caps: blocks/INDEX.md, rule 9, full profile (checked by reading). No badges, no live widgets; logos are the organisations' GitHub avatars. -->
+<!-- Caps: blocks/INDEX.md, override 12, full profile (checked by reading). No badges, no live widgets; logos are the organisations' GitHub avatars. -->
 
 <!-- block:profile · work experience -->
 ### Work experience

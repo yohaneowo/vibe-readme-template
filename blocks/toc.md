@@ -28,7 +28,7 @@
     <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ol>
 </details>
-<!-- slot: one <li> per heading the README keeps, in the same order; each href is that heading's GitHub anchor. -->
+<!-- slot: one <li> per heading the README keeps, in the same order, except the headings blocks/INDEX.md override 8 leaves out; each href is that heading's GitHub anchor. -->
 ````
 
 Goes after the hero. Delete the `<li>` of every section the README does not have.

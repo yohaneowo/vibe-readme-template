@@ -117,5 +117,5 @@ Full track. The sentence about the project then comes from an `about` block belo
 [nav-6]: {{nav_6_path}}
 ````
 
-Full track. The header of iuricode's `README.md`: bold tagline, a second line after `<br/>`, badges, then up to 6 nav links.
-Each nav link points at a folder or file that exists. Delete `{{title_emoji}} ` unless the user asked for emoji headings.
+Full track. The header of iuricode's `README.md`: bold tagline, a second line after `<br/>`, badges, then the nav row.
+Each nav link points at a folder or file that exists. Caps and `{{title_emoji}}`: blocks/INDEX.md, overrides 9 and 10.

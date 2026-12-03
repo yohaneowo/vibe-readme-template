@@ -1,13 +1,14 @@
 <!-- PROFILE.full.md v0.2 · profile track, full layout: the seven profile styles of iuricode/readme-template (perfil/exemplo-01.md to exemplo-07.md). -->
 <!-- Each style, assembled as in the source, is also a file of its own: templates/profile-styles/style-01.md to style-07.md. -->
-<!-- Here: pick one style and keep only its sections, in this order. Delete every other section with its marker. -->
-<!--   01 illustration-intro, contact-badges-html (5 badges) · 02 code-intro · 03 stats-beside-intro · 04 work-experience (3 jobs) -->
-<!--   05 greeting-emoji, skill-icons (12 icons, ends with ---), stats card (unlinked) · 06 visitor counter, about-bullets, -->
-<!--   skill-badges-grouped (22 badges in 4 groups), stats card in HTML, contact-badges (3 badges) -->
-<!--   07 greeting-emoji (heading only, without emoji), dashboard table, centered visitor counter -->
-<!-- Caps: blocks/INDEX.md, rule 9, full profile (checked by reading): 06 has 25 badges and 2 live widgets, 07 has 4 live widgets. -->
+<!-- Here: one section of each kind the seven styles use, each once; pick one style and keep only its sections, in this order. Delete every other section with its marker. -->
+<!--   01 illustration-intro, contact-badges-html (5 badges) · 02 code-intro · 03 stats-beside-intro · 04 work-experience -->
+<!--   05 greeting-emoji, skill-icons (ends with ---), stats card (unlinked) · 06 visitor counter, about-bullets, -->
+<!--   skill-badges-grouped, stats card in HTML, contact-badges (3 badges) · 07 greeting-emoji (heading only, without emoji), dashboard table, centered visitor counter -->
+<!-- Repeated entries appear in short form: 1 work-experience entry, 2 skill icons, 2 skill groups with 3 badges. Repeat an entry as the style needs, or copy -->
+<!-- templates/profile-styles/style-0N.md for the style complete as in the source (style-04: 3 entries, style-05: 12 icons, style-06: 22 skill badges in 4 groups). -->
+<!-- Caps: blocks/INDEX.md, override 12, full profile (checked by reading). This file as a whole has 12 badges and 8 live widgets; one style kept stays within the caps. -->
 <!-- GitHub shows this file on your profile page when it is README.md in the root of a public repository named after your user name. -->
-<!-- Emoji stay only when the user asked for emoji headings. -->
+<!-- Heading emoji: blocks/INDEX.md, override 9. -->
 
 <!-- block:stats-cards · visitor counter -->
 ![Profile visitor count][visitor-count]

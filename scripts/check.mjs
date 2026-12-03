@@ -8,7 +8,8 @@
 //
 // --readme checks project-track READMEs only. The lean track is for READMEs built from templates/README.core.md,
 // the full track for READMEs built from templates/README.full*.md. A profile README has its own caps in
-// blocks/INDEX.md (rule 9 and the "profile" row); check those by reading, because this script applies the project caps.
+// blocks/INDEX.md (global rule 8, override 12 and the "profile" row); check those by reading, because this script applies
+// the project caps. The full track follows the Legacy Compatibility Overrides of blocks/INDEX.md; the lean track does not.
 //
 // Prints one line per failure as "file:line: message" and exits 1 if there is any failure.
 
@@ -32,15 +33,16 @@ const CAPS = {
   notesPerVariant: 3,
 };
 
-// Full-track caps (blocks/INDEX.md, rule 3).
+// Full-track caps (blocks/INDEX.md, overrides 1 and 2).
 const FULL = {
   readmeLines: 300,
   badges: 6,
   builtWithBadges: 12,
+  socialBadges: 5,
   blocks: 10,
 };
 
-// Variant caps that differ from CAPS.variantsPerBlock (blocks/INDEX.md, rule 10).
+// Variant caps that differ from CAPS.variantsPerBlock (blocks/INDEX.md, override 13).
 const VARIANT_CAPS = { badges: 6, callouts: 7, credits: 8, demo: 5, hero: 6, profile: 14, quickstart: 6, 'stats-cards': 6 };
 
 // Mirrors of blocks/INDEX.md, the normative source. checkRepo() fails when the catalog disagrees.
@@ -48,14 +50,14 @@ const OPTIONAL_IDS = ['demo', 'features', 'architecture', 'compat', 'callouts', 
 const FULL_IDS = ['toc', 'back-to-top', 'about', 'built-with', 'roadmap', 'contributing', 'contact', 'stats-cards', 'map', 'contents'];
 const PROFILE_IDS = ['profile'];
 
-// Badge hosts allowed by blocks/INDEX.md, global rule 5. An image from one of these counts as a badge.
+// Badge hosts allowed by blocks/INDEX.md, global rule 4. An image from one of these counts as a badge.
 const BADGE_URLS = [
   /^https:\/\/img\.shields\.io\//i,
   /^https:\/\/github\.com\/[^/?#]+\/[^/?#]+\/actions\/workflows\/[^/?#]+\/badge\.svg(?:[?#]|$)/i,
   /^https:\/\/zenodo\.org\/badge\//i,
 ];
 
-// Third-party image hosts allowed on the full track only (blocks/INDEX.md, global rule 5). Live widgets change with the
+// Third-party image hosts allowed on the full track only (blocks/INDEX.md, override 3). Live widgets change with the
 // data they show and count against the live-widget cap; fixed images (avatars, skill icons at a pinned commit) do not.
 const LIVE_WIDGET_URLS = [
   /^https:\/\/github-stats-extended\.vercel\.app\/api\b/i,
@@ -68,6 +70,15 @@ const FIXED_IMAGE_URLS = [
   /^https:\/\/raw\.githubusercontent\.com\/github\/explore\//i,
 ];
 const WIDGET_URLS = [...LIVE_WIDGET_URLS, ...FIXED_IMAGE_URLS];
+
+// Social or contact badges (blocks/INDEX.md, override 2), counted apart on the full track only: a badge linked to mailto:,
+// to one of these services or to a GitHub user page, or a followers badge. On the lean track they count as badges.
+const SOCIAL_LINKS = [
+  /^mailto:/i,
+  /^https?:\/\/(?:www\.)?(?:linkedin\.com|twitter\.com|x\.com|facebook\.com|instagram\.com|wa\.me)(?:[/?#]|$)/i,
+  /^https:\/\/github\.com\/[^/?#]+\/?$/i,
+];
+const SOCIAL_BADGE_URLS = [/^https:\/\/img\.shields\.io\/github\/followers\//i];
 
 const BANNED = [
   'fast', 'powerful', 'seamless', 'robust', 'modern',
@@ -166,7 +177,7 @@ function checkRefs(file, masked, { requireUsed = true, extraDefs = new Set() } =
       if (!used.has(label)) fail(file, d.line, `reference link [${label}] is defined but not used`);
     }
   }
-  // Rule 7 of blocks/INDEX.md: every URL is defined once.
+  // Rule 6 of blocks/INDEX.md: every URL is defined once.
   const byUrl = new Map();
   for (const [label, d] of defs) {
     if (byUrl.has(d.url)) fail(file, d.line, `URL of [${label}] is already defined as [${byUrl.get(d.url)}]: ${d.url}`);
@@ -211,7 +222,7 @@ function checkRelativeTargets(file, masked, defs, root) {
   }
 }
 
-// HTML tags that may span lines, each with the 0-based index of the line it starts on.
+// HTML tags that may span lines, each with the 0-based index of the line it starts on and its offset in the joined text.
 function htmlTags(masked, names) {
   const text = masked.join('\n');
   const starts = [0];
@@ -227,48 +238,99 @@ function htmlTags(masked, names) {
     return lo;
   };
   const tags = [];
-  for (const m of text.matchAll(new RegExp(`<(${names})\\b[^>]*>`, 'gi'))) tags.push({ index: lineOf(m.index), tag: m[0], name: m[1].toLowerCase() });
+  for (const m of text.matchAll(new RegExp(`<(${names})\\b[^>]*>`, 'gi'))) {
+    tags.push({ index: lineOf(m.index), pos: m.index, tag: m[0], name: m[1].toLowerCase() });
+  }
   return tags;
 }
 
-// Every image with its resolved URL and the 0-based line it starts on: Markdown inline and reference images,
-// HTML <img> src and srcset, and <source> srcset candidates inside <picture>.
+// A Markdown image wrapped in a link: [![alt][img]][label], [![alt](img)](url) and mixed forms.
+const LINKED_IMAGE = /\[\s*!\[[^\[\]]*\](?:\[[^\[\]]*\]|\([^()]*\))\s*\](?:\[([^\[\]]*)\]|\(\s*(?:<([^>]*)>|([^()\s]+))[^()]*\))/g;
+
+// Every image with its resolved URL, the 0-based line it starts on and the URL it links to (null when unlinked):
+// Markdown inline and reference images, HTML <img> src and srcset, and <source> srcset candidates inside <picture>.
 function images(masked, defs) {
   const out = [];
+  const text = masked.join('\n');
+  const starts = [];
+  let offset = 0;
+  for (const line of masked) {
+    starts.push(offset);
+    offset += line.length + 1;
+  }
+  // HTML <a> and </a> in document order: an image inside an open <a href> links to that href.
+  const anchors = [...text.matchAll(/<(\/?)a\b[^>]*>/gi)].map((m) => ({
+    pos: m.index,
+    href: m[1] ? null : [...m[0].matchAll(attr('href'))].map(attrValue)[0] ?? null,
+  }));
+  const htmlLink = (pos) => {
+    let link = null;
+    for (const a of anchors) {
+      if (a.pos >= pos) break;
+      link = a.href;
+    }
+    return link;
+  };
   masked.forEach((line, i) => {
     if (DEF_RE.test(line)) return;
-    for (const m of line.matchAll(/!\[[^\[\]]*\]\(\s*(?:<([^>]*)>|([^)\s]+))/g)) out.push({ index: i, url: m[1] !== undefined ? m[1] : m[2] });
+    const linked = [];
+    for (const m of line.matchAll(LINKED_IMAGE)) {
+      const url = m[1] !== undefined ? defs.get(norm(m[1]))?.url ?? null : m[2] !== undefined ? m[2] : m[3];
+      linked.push({ from: m.index, to: m.index + m[0].length, url });
+    }
+    const linkAt = (col) => {
+      const r = linked.find((l) => l.from <= col && col < l.to);
+      return r ? r.url : htmlLink(starts[i] + col);
+    };
+    for (const m of line.matchAll(/!\[[^\[\]]*\]\(\s*(?:<([^>]*)>|([^)\s]+))/g)) {
+      out.push({ index: i, url: m[1] !== undefined ? m[1] : m[2], link: linkAt(m.index) });
+    }
     for (const m of line.matchAll(/!\[([^\[\]]*)\]\[([^\[\]]*)\]/g)) {
       const d = defs.get(norm(m[2] === '' ? m[1] : m[2]));
-      if (d) out.push({ index: i, url: d.url });
+      if (d) out.push({ index: i, url: d.url, link: linkAt(m.index) });
     }
     for (const m of line.matchAll(/!\[([^\[\]]+)\](?![\[(])/g)) {
       const d = defs.get(norm(m[1]));
-      if (d) out.push({ index: i, url: d.url });
+      if (d) out.push({ index: i, url: d.url, link: linkAt(m.index) });
     }
   });
-  for (const { index, tag, name } of htmlTags(masked, 'img|source')) {
+  for (const { index, pos, tag, name } of htmlTags(masked, 'img|source')) {
     const src = name === 'img' ? [...tag.matchAll(attr('src'))].map(attrValue) : [];
-    for (const url of src) out.push({ index, url });
+    const link = htmlLink(pos);
+    for (const url of src) out.push({ index, url, link });
     for (const m of tag.matchAll(attr('srcset'))) {
       for (const part of attrValue(m).split(',')) {
         const url = part.trim().split(/\s+/)[0];
         // A srcset candidate is the same picture at another size or theme: checked for its host, counted only without a src.
-        if (url) out.push({ index, url, alternate: src.length > 0 || name === 'source' });
+        if (url) out.push({ index, url, link, alternate: src.length > 0 || name === 'source' });
       }
     }
   }
   return out.sort((a, b) => a.index - b.index);
 }
 
-// The anchor of the back-to-top block, in its two variants. `id` on this one <a> is the only id the kit allows.
+// The anchor of the back-to-top block, in its two variants; allowed on the full track only (blocks/INDEX.md, override 7).
 const README_TOP = /<a (?:id|name)="readme-top"><\/a>/g;
 
+// Disallowed HTML, line by line (as on the lean track from the start) and in tags that span lines.
 function checkHtml(file, lines, { allowTop = true } = {}) {
+  const reported = new Set();
+  const report = (index, msg) => {
+    if (reported.has(`${index}:${msg}`)) return;
+    reported.add(`${index}:${msg}`);
+    fail(file, index + 1, msg);
+  };
+  const ELEMENT = 'disallowed HTML element';
+  const ATTRIBUTE = 'disallowed HTML attribute (style, class or id)';
+  lines.forEach((line, i) => {
+    const text = allowTop ? line.replace(README_TOP, '') : line;
+    if (/<(script|iframe|style)\b/i.test(text)) report(i, ELEMENT);
+    if (/<[a-z][^>]*\s(style|class|id)\s*=/i.test(text)) report(i, ATTRIBUTE);
+  });
   for (const { index, tag } of htmlTags(lines, '[a-z][a-z0-9]*')) {
-    const text = allowTop && /^<a (?:id|name)="readme-top">$/.test(tag) ? '' : tag;
-    if (/^<(script|iframe|style)\b/i.test(text)) fail(file, index + 1, 'disallowed HTML element');
-    if (/\s(style|class|id)\s*=/i.test(text)) fail(file, index + 1, 'disallowed HTML attribute (style, class or id)');
+    if (allowTop && /^<a (?:id|name)="readme-top">$/.test(tag)) continue;
+    if (/^<(script|iframe|style)\b/i.test(tag)) report(index, ELEMENT);
+    if (/\s(style|class|id)\s*=/i.test(tag)) report(index, ATTRIBUTE);
   }
 }
 
@@ -326,16 +388,29 @@ function checkReadme(file, root, allow = [], track = 'lean') {
   // relative paths to committed files. Any other absolute image URL fails.
   const stack = full ? builtWithLines(masked) : new Set();
   const hero = heroLines(masked);
-  const counts = { badges: 0, builtWith: 0, hero: 0, widgets: 0 };
-  const firstOver = { badges: 0, builtWith: 0, hero: 0, widgets: 0 };
-  const caps = { badges: full ? FULL.badges : CAPS.badges, builtWith: FULL.builtWithBadges, hero: CAPS.heroImages, widgets: CAPS.liveWidgets };
+  const counts = { badges: 0, builtWith: 0, social: 0, hero: 0, widgets: 0 };
+  const firstOver = { badges: 0, builtWith: 0, social: 0, hero: 0, widgets: 0 };
+  const caps = {
+    badges: full ? FULL.badges : CAPS.badges,
+    builtWith: FULL.builtWithBadges,
+    social: FULL.socialBadges,
+    hero: CAPS.heroImages,
+    widgets: CAPS.liveWidgets,
+  };
+  // Badge classes (blocks/INDEX.md, override 2) on the full track only; on the lean track every badge counts against one cap.
+  const badgeClass = (i, url, link) => {
+    if (!full) return 'badges';
+    if (stack.has(i)) return 'builtWith';
+    if (SOCIAL_BADGE_URLS.some((re) => re.test(url)) || (link && SOCIAL_LINKS.some((re) => re.test(link)))) return 'social';
+    return 'badges';
+  };
   const count = (kind, i) => {
     counts[kind] += 1;
     if (counts[kind] === caps[kind] + 1) firstOver[kind] = i + 1;
   };
-  for (const { index: i, url, alternate } of images(masked, defs)) {
+  for (const { index: i, url, link, alternate } of images(masked, defs)) {
     if (BADGE_URLS.some((re) => re.test(url))) {
-      if (!alternate) count(stack.has(i) ? 'builtWith' : 'badges', i);
+      if (!alternate) count(badgeClass(i, url, link), i);
       continue;
     }
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(url)) {
@@ -355,10 +430,13 @@ function checkReadme(file, root, allow = [], track = 'lean') {
   if (counts.builtWith > caps.builtWith) {
     fail(file, firstOver.builtWith, `${counts.builtWith} built-with badges, cap is ${caps.builtWith} (full track)`);
   }
+  if (counts.social > caps.social) {
+    fail(file, firstOver.social, `${counts.social} social or contact badges, cap is ${caps.social} (full track)`);
+  }
   if (counts.hero > caps.hero) fail(file, firstOver.hero, `${counts.hero} hero images, cap is ${caps.hero}`);
   if (counts.widgets > caps.widgets) fail(file, firstOver.widgets, `${counts.widgets} live widgets, cap is ${caps.widgets} (full track)`);
   // Blocks: each used block keeps its marker, so markers are counted.
-  const markerRe = new RegExp(`<!--\\s*block:(${[...OPTIONAL_IDS, ...FULL_IDS, ...PROFILE_IDS].join('|')})(?![\\w-])`, 'g');
+  const markerRe = new RegExp(`<!--\\s*block:(${[...OPTIONAL_IDS, ...FULL_IDS, ...PROFILE_IDS].join('|')})\\b`, 'g');
   let optional = 0;
   let overLine = 0;
   const distinct = new Set();
@@ -384,7 +462,7 @@ function checkReadme(file, root, allow = [], track = 'lean') {
   });
   if (!full && optional > CAPS.optionalBlocks) fail(file, overLine, `${optional} optional blocks, cap is ${CAPS.optionalBlocks}`);
   if (full && distinct.size > FULL.blocks) fail(file, overLine, `${distinct.size} non-hook blocks, cap is ${FULL.blocks} (full track)`);
-  // Back-to-top (blocks/INDEX.md rule 3 and the back-to-top row): full track only; one anchor; at most one link per
+  // Back-to-top (the back-to-top row of blocks/INDEX.md and override 8): full track only; one anchor; at most one link per
   // "##" section, plus one at the end of a built-with subsection.
   let anchors = 0;
   let section = { links: 0, stackLinks: 0 };
@@ -501,7 +579,7 @@ const FULL_TEMPLATES = ['README.full.md', 'README.full-tasks.md'];
 // One ready-to-copy file per full profile style (iuricode perfil/exemplo-01.md to exemplo-07.md).
 const PROFILE_STYLES = ['01', '02', '03', '04', '05', '06', '07'].map((n) => `profile-styles/style-${n}.md`);
 
-// Rule 10 of blocks/INDEX.md: "Variants per block file: at most N, except id N, id N, ...". Must equal the script's caps.
+// Override 13 of blocks/INDEX.md: "Variants per block file: at most N, except id N, id N, ...". Must equal the script's caps.
 function checkVariantCaps(index) {
   const lines = read(index);
   const i = lines.findIndex((l) => /Variants per block file: at most \d+/.test(l));
@@ -571,11 +649,12 @@ function checkRepo() {
   checkMirror(core, /(\d+) lines after assembly/, CAPS.readmeLines, 'README line');
   checkMirror(index, /Optional blocks: at most (\d+) per README/, CAPS.optionalBlocks, 'optional block');
   checkMirror(index, /README is at most (\d+) lines/, CAPS.readmeLines, 'README line');
-  checkMirror(index, /^\| badges \|.*\| <= (\d+) \(profiles/, CAPS.badges, 'badge');
+  checkMirror(index, /^\| badges \|.*\| <= (\d+) \(profile/, CAPS.badges, 'badge');
   checkMirror(index, /^\| hero \|.*\| (\d+) images?, rendered height/, CAPS.heroImages, 'hero image');
   checkMirror(p('agent', 'COMPOSE.md'), /Optional blocks: at most (\d+)/, CAPS.optionalBlocks, 'optional block');
   checkMirror(index, /Full track: at most (\d+) status badges/, FULL.badges, 'full-track status badge');
   checkMirror(index, /Full track: at most \d+ status badges, (\d+) built-with badges/, FULL.builtWithBadges, 'full-track built-with badge');
+  checkMirror(index, /Full track: .*, (\d+) social or contact badges/, FULL.socialBadges, 'full-track social or contact badge');
   checkMirror(index, /Full track: .*, (\d+) non-hook blocks/, FULL.blocks, 'full-track block');
   checkMirror(index, /Full track: .* and (\d+) lines per README/, FULL.readmeLines, 'full-track README line');
   checkMirror(index, /^\| stats-cards \|.*\| <= (\d+) live widgets/, CAPS.liveWidgets, 'live widget');
@@ -584,6 +663,7 @@ function checkRepo() {
     if (!existsSync(f)) continue;
     checkMirror(f, /(\d+) status badges ·/, FULL.badges, 'full-track status badge');
     checkMirror(f, /(\d+) built-with badges ·/, FULL.builtWithBadges, 'full-track built-with badge');
+    checkMirror(f, /(\d+) social or contact badges ·/, FULL.socialBadges, 'full-track social or contact badge');
     checkMirror(f, /(\d+) hero images? ·/, CAPS.heroImages, 'hero image');
     checkMirror(f, /(\d+) non-hook blocks ·/, FULL.blocks, 'full-track block');
     checkMirror(f, /(\d+) lines after assembly/, FULL.readmeLines, 'full-track README line');

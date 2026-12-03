@@ -1,7 +1,7 @@
 <!-- style-07.md · full profile, iuricode/readme-template perfil/exemplo-07.md: a dashboard of stats, top languages and streak cards, and a visitor counter. Built from blocks/profile.md and blocks/stats-cards.md. -->
 <!-- Copy to README.md in the root of a public repository named after your GitHub user name: GitHub shows that file on your profile page. Fill every double-brace slot; delete every "slot:" comment. -->
-<!-- Caps: blocks/INDEX.md, rule 9, full profile (checked by reading). 4 live widgets. -->
-<!-- slot: the emoji in headings stay only when the user asked for emoji headings; otherwise delete each emoji and the space after it. -->
+<!-- Caps: blocks/INDEX.md, override 12, full profile (checked by reading). 4 live widgets. -->
+<!-- slot: heading emoji: blocks/INDEX.md, override 9; when it does not apply, delete each emoji and the space after it. -->
 
 <!-- block:profile · greeting with emoji lines (heading only) -->
 ## Hello, my name is {{display_name}}

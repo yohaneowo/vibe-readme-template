@@ -8,16 +8,18 @@
 
 | Folder | For | Result |
 | --- | --- | --- |
-| [`{{folder_1}}/`][folder-1] | {{folder_1_for}} | {{folder_1_result}} |
-| [`{{folder_2}}/`][folder-2] | {{folder_2_for}} | {{folder_2_result}} |
-| [`{{folder_3}}/`][folder-3] | {{folder_3_for}} | {{folder_3_result}} |
+| [`{{folder_1_name}}`][folder-1] | {{folder_1_for}} | {{folder_1_result}} |
+| [`{{folder_2_name}}`][folder-2] | {{folder_2_for}} | {{folder_2_result}} |
+| [`{{folder_3_name}}`][folder-3] | {{folder_3_for}} | {{folder_3_result}} |
 
-[folder-1]: {{folder_1}}
-[folder-2]: {{folder_2}}
-[folder-3]: {{folder_3}}
+[folder-1]: {{folder_1_path}}
+[folder-2]: {{folder_2_path}}
+[folder-3]: {{folder_3_path}}
 ````
 
 One row per folder a reader picks from, as in iuricode's `README.md`: what the folder is for and what the reader gets.
+`folder_N_name` is the name shown, such as `badges-shields/`; `folder_N_path` is the link target, the folder or a file in it
+such as `badges-shields/readme.md`.
 
 ## variant: how-to-use
 
@@ -30,7 +32,8 @@ One row per folder a reader picks from, as in iuricode's `README.md`: what the f
 3. Replace {{placeholder_list}} with your own data.
 ````
 
-`placeholder_list` names the placeholders the files really use, each in backticks. The source follows with a TIP alert (`callouts · tip`).
+`placeholder_list` names the placeholders the files really use, each in backticks. In the collection layout these steps are
+the quickstart hook and a `callouts · tip` follows them; order: blocks/INDEX.md, override 5.
 
 ## variant: link-table
 

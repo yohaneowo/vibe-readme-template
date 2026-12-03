@@ -50,3 +50,17 @@ Want to be part of this project? Read [CONTRIBUTING.md][contributing] to see how
 ````
 
 Only when CONTRIBUTING.md exists. If the reference list already defines `[contributing]` with this path, keep one definition.
+
+## variant: contributions-welcome
+
+````markdown
+<!-- block:contributing · contributions welcome -->
+## Contributing
+
+Contributions are welcome, whether a new {{new_item}}, a missing {{missing_item}} or a broken link. Read the [contribution guide][contributing] to see how to submit your pull request.
+
+[contributing]: CONTRIBUTING.md
+````
+
+Full track. The Contributing section of iuricode's `README.md`: what a contribution can be, then where to read how to submit it.
+Name the kinds of contribution CONTRIBUTING.md lists. Only when CONTRIBUTING.md exists; keep one `[contributing]` definition.

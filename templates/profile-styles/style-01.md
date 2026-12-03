@@ -1,6 +1,6 @@
 <!-- style-01.md · full profile, iuricode/readme-template perfil/exemplo-01.md: introduction beside an illustration, with contact badges. Built from blocks/profile.md. -->
 <!-- Copy to README.md in the root of a public repository named after your GitHub user name: GitHub shows that file on your profile page. Fill every double-brace slot; delete every "slot:" comment. -->
-<!-- Caps: blocks/INDEX.md, rule 9, full profile (checked by reading). 5 badges, no live widgets. The illustration is a file committed to the profile repository. -->
+<!-- Caps: blocks/INDEX.md, override 12, full profile (checked by reading). 5 badges, no live widgets. The illustration is a file committed to the profile repository. -->
 
 <!-- block:profile · illustration and intro -->
 <img src="{{illustration_path}}" alt="{{illustration_alt}}" width="400" align="right">

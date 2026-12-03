@@ -16,14 +16,14 @@
 ## What it does
 
 - [`templates/README.core.md`][core]: a project README skeleton with double-brace slots, instruction comments and block markers. This is the lean track, the default.
-- [`templates/README.full.md`][full] and [`README.full-tasks.md`][full-tasks]: the full track, with the complete section sets of othneildrew/Best-README-Template and of iuricode/readme-template, built from the same blocks.
-- [`blocks/INDEX.md`][catalog]: a catalog of 20 blocks, each with the evidence it needs and its caps, plus the allow-list of third-party image hosts; snippets sit in one file per block, ready-made badge URLs in [`docs/BADGE-CATALOG.md`][badge-catalog].
+- [`templates/README.full.md`][full] and [`README.full-tasks.md`][full-tasks]: the full track, with the complete section sets of othneildrew/Best-README-Template and of iuricode/readme-template, built from the same blocks; the catalog also gives the order of iuricode's collection homepage.
+- [`blocks/INDEX.md`][catalog]: a catalog of 20 blocks, each with the evidence it needs and its caps, plus the Legacy Compatibility Overrides, the one list of where the full track departs from the lean rules; snippets sit in one file per block, ready-made badge URLs in [`docs/BADGE-CATALOG.md`][badge-catalog].
 - [`agent/COMPOSE.md`][compose]: a 45-line contract a coding agent follows to inspect a repository, list facts with sources, pick a track and blocks and fill the template into README.draft.md.
-- [`scripts/check.mjs`][check]: an optional Node.js script with no dependencies that checks project-track READMEs and fails on leftover slots, undefined or unused reference links, relative links to files that do not exist, image hosts that are not allowed, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words. With `--track full` it applies the full-track caps instead: 6 status badges, 12 built-with badges, 4 live widgets, 10 non-hook blocks, 300 lines. Rule 13 of the catalog lists every check.
+- [`scripts/check.mjs`][check]: an optional Node.js script with no dependencies that checks project-track READMEs and fails on leftover slots, undefined or unused reference links, relative links to files that do not exist, image hosts that are not allowed, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words. With `--track full` it applies the full-track caps of the overrides instead. Rule 10 of the catalog lists every check.
 - [`templates/PROFILE.core.md`][profile-core], [`templates/PROFILE.full.md`][profile-full] and [`blocks/profile.md`][profile-pack]: the same conventions for a GitHub profile README; the full template holds the seven iuricode profile styles, and [`templates/profile-styles/`][profile-styles] has each style assembled in one file. GitHub shows a profile README from a public repository named after your user name.
 
 The full track adds blocks the lean track does not use: a collapsible table of contents, back-to-top links, built-with badges, a roadmap checklist, numbered contributing steps, a contact section, stats cards, maps, and folder and template tables for a collection repository.
-It also adds the six-badge shields row, the contributor image and avatar table, and emoji headings when you ask for them. [`docs/LEGACY-COVERAGE.md`][coverage] lists where each pattern of the two source templates lives.
+It also adds the six-badge shields row, the contributor image and avatar table. [`docs/LEGACY-COVERAGE.md`][coverage] lists where each pattern of the two source templates lives.
 
 ## Quickstart
 
@@ -67,9 +67,9 @@ $ mv README.draft.md README.md
 
 Without Node.js, read the draft against the caps in [blocks/INDEX.md][catalog], then replace README.md with it.
 
-With no arguments, the script checks the kit it belongs to: the line caps and reference links of the five templates, the seven profile styles and the contract, the catalog and block files,
-CLAUDE.md, the root README.md and `examples/*/README.md`. Other README files in this repository are not read. Rule 13 of the catalog lists what it checks and what is left to reading.
-The script checks project-track READMEs only. For a profile README, check the profile caps in rule 9 of the catalog by reading.
+With no arguments, the script checks the kit it belongs to: the line caps of the five templates, the seven profile styles and the contract; the reference links of the templates and profile styles;
+the catalog and block files, CLAUDE.md, the root README.md and `examples/*/README.md`. Other README files in this repository are not read. Rule 10 of the catalog lists what it checks and what is left to reading.
+The script checks project-track READMEs only. For a profile README, check the profile caps in the `badges` and `profile` rows of the catalog by reading.
 Two composed examples, each with its FACTS list and decision table: [`examples/`][examples]
 
 <!-- block:callouts · preview -->
@@ -83,7 +83,8 @@ Two composed examples, each with its FACTS list and decision table: [`examples/`
 - `scripts/check.mjs` does not validate heading anchors: a reference defined as `#quikstart` passes even if no such heading exists.
 - Stats cards, the streak card, the visitor counter, avatars and the contributor image are live images from third-party services that can be unavailable. The public github-readme-stats instance the source templates use answered 503 when checked on 2026-12-03, so the kit uses [GitHub-Stats-Extended][gse], which documents how to run your own instance.
 - The source's back-to-top anchor relies on GitHub keeping `id="readme-top"`, which GitHub does not document; the `<a name="readme-top">` variant is a documented custom anchor. See [docs/RENDERING.md][rendering].
-- The caps of both tracks (lean: 4 badges, 3 optional blocks, 180 lines) are defaults chosen by judgement. `scripts/check.mjs` enforces them only for the files it reads, and only the project-track caps: on a profile README it applies the project caps (4 badges, 180 lines) instead of the profile caps (lean: 6 badges, 60 lines; full: 30 badges, 120 lines).
+- The caps (4 badges, 3 optional blocks, 180 lines) are defaults chosen by judgement. `scripts/check.mjs` enforces them only for the files it reads, and only the project-track caps: on a profile README it applies the project caps (4 badges, 180 lines) instead of the profile caps (6 badges, 60 lines).
+- `scripts/check.mjs` does not catch every form of the caps, for example badges shown only through `<picture>` or `srcset`, or a `src=` split from its file name over two lines. Rule 10 of the catalog lists these forms; check them by reading.
 - An agent chooses blocks by reading prose conditions in the catalog. A person should read its decision table before accepting the README.
 - A README may repeat up to three quickstart commands from AGENTS.md. The check does not compare such copies, and it does not confirm that a command exists in a manifest. This README repeats none: its commands are for adopting the kit, and AGENTS.md holds the commands for changing it.
 - Capturing command output means running the target repository's code; allow it only for code you trust. Load the kit by a pinned tag or commit, not a branch. The listed-word check covers English only.

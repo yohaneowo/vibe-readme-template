@@ -42,7 +42,7 @@ Nothing here was confirmed by rendering test pages on GitHub.
 
 ## Third-party hosts
 
-Each host on the allow-list in `blocks/INDEX.md` rule 5, with the response to one request on 2026-12-03.
+Each host on the allow-list in `blocks/INDEX.md` (rule 4 and override 3), with the response to one request on 2026-12-03.
 
 | Host | Request | Response |
 | --- | --- | --- |

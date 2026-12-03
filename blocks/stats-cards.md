@@ -82,4 +82,4 @@ Live third-party counter (komarev.com). Add `&label={{label}}` to change the tex
 </p>
 ````
 
-The emoji in the heading stays only when the user asked for emoji headings.
+Emoji in the heading: blocks/INDEX.md, override 9.

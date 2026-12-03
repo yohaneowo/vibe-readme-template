@@ -11,14 +11,14 @@ Full-track blocks and variants are used with `templates/README.full.md`, `templa
 | # | Source file | Pattern | In the kit |
 | --- | --- | --- | --- |
 | 1 | README.md, BLANK_README.md | `<a id="readme-top"></a>` anchor at the top of the file | `back-to-top · readme-top-anchor` (the source's `id` form); `templates/README.full.md`. `back-to-top · readme-top-name` adds the `<a name="readme-top"></a>` form GitHub Docs document |
-| 2 | README.md, BLANK_README.md | `<p align="right">(<a href="#readme-top">back to top</a>)</p>` at the end of each section, and a second one in About The Project at the end of Built With | `back-to-top` (both variants); `templates/README.full.md` keeps both links of About The Project (rule 3 and the back-to-top row of `blocks/INDEX.md`) |
+| 2 | README.md, BLANK_README.md | `<p align="right">(<a href="#readme-top">back to top</a>)</p>` at the end of each section, and a second one in About The Project at the end of Built With | `back-to-top` (both variants); `templates/README.full.md` keeps both links of About The Project (override 8 of `blocks/INDEX.md`) |
 | 3 | README.md, BLANK_README.md | Instruction comments and section-label comments such as `<!-- PROJECT SHIELDS -->`; a comment on reference-style links with a Markdown Guide link | `<!-- slot: -->` comments and `<!-- block:<id> -->` markers in every template; the reference-list comment of `templates/README.full.md` links the Markdown Guide page |
 | 4 | README.md, BLANK_README.md | Six for-the-badge shields: contributors, forks, stars, issues, license, LinkedIn, reference-style | `badges · project-shields`; `templates/README.full.md`; `docs/BADGE-CATALOG.md`, "Repository badges" |
 | 5 | README.md, BLANK_README.md | Centered logo linked to the repository, 80 by 80 | `hero · centered-logo-links` |
 | 6 | README.md, BLANK_README.md | Centered `<h3>` title and `<p>` description | `hero · centered-logo-links` |
 | 7 | README.md, BLANK_README.md | Bold "Explore the docs »" link | `hero · centered-logo-links` |
 | 8 | README.md, BLANK_README.md | View Demo · Report Bug · Request Feature links with issue labels and templates | `hero · centered-logo-links` |
-| 9 | README.md, BLANK_README.md | Collapsible table of contents: `<details>` with nested `<ol>` and `<ul>`; no entry for Top contributors | `toc · collapsible`; `templates/README.full.md`. The toc row of `blocks/INDEX.md` leaves out `### Top contributors:` as the source does |
+| 9 | README.md, BLANK_README.md | Collapsible table of contents: `<details>` with nested `<ol>` and `<ul>`; no entry for Top contributors | `toc · collapsible`; `templates/README.full.md`. Override 8 of `blocks/INDEX.md` leaves out `### Top contributors:` as the source does |
 | 10 | README.md, BLANK_README.md | "About The Project" with a linked screenshot | `about · screenshot-and-reasons` |
 | 11 | README.md | "Here's why:" list of reasons | `about · screenshot-and-reasons` |
 | 12 | BLANK_README.md | About paragraph listing the placeholder names to search and replace (`github_username`, `repo_name`, `project_title`, ...) | Line 3 of `templates/README.full.md`: a `slot:` comment listing the slots to search and replace (`{{owner}}`, `{{repo}}`, `{{project_name}}`, ...) |
@@ -33,7 +33,7 @@ Full-track blocks and variants are used with `templates/README.full.md`, `templa
 | 21 | README.md, BLANK_README.md | "License": "Distributed under ... See `LICENSE.txt` for more information." | License section of `templates/README.full.md`, with the file name as the `{{license_file}}` slot |
 | 22 | README.md, BLANK_README.md | "Contact": name, social handle, email, project link | `contact · name-handle-link` |
 | 23 | README.md, BLANK_README.md | "Acknowledgments": a list of linked resources | `credits · resource-list` |
-| 24 | README.md, BLANK_README.md | Reference-style link and image definitions at the bottom of the file | Rule 7 of `blocks/INDEX.md`; the reference list of every template |
+| 24 | README.md, BLANK_README.md | Reference-style link and image definitions at the bottom of the file | Rule 6 of `blocks/INDEX.md`; the reference list of every template |
 | 25 | BLANK_README.md | Comment pointing to a larger list of ready-made badges at inttter/md-badges | The built-with `slot:` comment of `templates/README.full.md` and "How to use" in `docs/BADGE-CATALOG.md` link inttter/md-badges; `docs/BADGE-CATALOG.md` holds the badges of both sources |
 | 92 | README.md | A filled example README that sends the reader to the blank template: "Use the `BLANK_README.md` to get started" | The root `README.md`, composed from `templates/README.core.md`: its Quickstart copies the blank template to `README.draft.md`, or `templates/README.full.md` or `README.full-tasks.md` for the full layout |
 
@@ -41,23 +41,23 @@ Full-track blocks and variants are used with `templates/README.full.md`, `templa
 
 | # | Source file | Pattern | In the kit |
 | --- | --- | --- | --- |
-| 26 | README.md | Centered header: title with an emoji, a bold tagline and, after `<br/>`, a second line | `hero · centered-title-nav`; the emoji is the `{{title_emoji}}` slot, kept on request (rule 11 of `blocks/INDEX.md`) |
+| 26 | README.md | Centered header: title with an emoji, a bold tagline and, after `<br/>`, a second line | `hero · centered-title-nav`; the emoji is the `{{title_emoji}}` slot (override 9 of `blocks/INDEX.md`) |
 | 27 | README.md | Coloured for-the-badge row: license, stars, forks, PRs welcome, inside the centered header | `badges · community`, placed at the badges slot of `hero · centered-title-nav`; `docs/BADGE-CATALOG.md`, "Repository badges" |
-| 28 | README.md | Row of six navigation links separated by " · ", after the badges | `hero · centered-title-nav`: up to 6 nav links after the badges (hero row of `blocks/INDEX.md`) |
-| 29 | README.md | `---` rule between parts of the page | GFM Markdown (rule 8 of `blocks/INDEX.md`); `hero · centered-title-nav` ends with it; used in `profile · greeting-emoji`, `profile · skill-icons` and the profile templates |
+| 28 | README.md | Row of six navigation links separated by " · ", after the badges | `hero · centered-title-nav`: up to 6 nav links after the badges (override 10 of `blocks/INDEX.md`) |
+| 29 | README.md | `---` rule between parts of the page | GFM Markdown (rule 7 of `blocks/INDEX.md`); `hero · centered-title-nav` ends with it; used in `profile · greeting-emoji`, `profile · skill-icons` and the profile templates |
 | 30 | README.md | "What you find here" table: folder, purpose, result | `contents · folder-table` |
 | 31 | README.md | "How to use" numbered steps: choose a template, copy it, replace the placeholders | `contents · how-to-use` |
 | 32 | README.md | TIP alert | `callouts · tip`; `docs/FORMATTING.md` shows all five alert types with their code |
 | 33 | README.md | Tables listing the templates with a link and a style each | `contents · link-table` |
-| 34 | README.md | Folder tree with a comment per entry in a `text` code block | `architecture · annotated-tree` (full track; its own "include when" in `blocks/INDEX.md`) |
-| 35 | README.md | Contributing paragraph linking CONTRIBUTING.md | Contributing section of `templates/README.core.md`; `contributing · invitation` |
-| 36 | README.md | License line linking the licence file | License section of `templates/README.core.md` |
+| 34 | README.md | Folder tree with a comment per entry in a `text` code block | `architecture · annotated-tree` (full track; evidence and caps in override 10 of `blocks/INDEX.md`) |
+| 35 | README.md | Contributing paragraph: contributions welcome, from a new template to a missing badge or a broken link, and a link to CONTRIBUTING.md on how to submit a pull request | `contributing · contributions-welcome` |
+| 36 | README.md | License line linking the licence file (`LICENSE.md` in the source) | License section of `templates/README.full-tasks.md`, linking the `{{license_file}}` slot |
 | 37 | README.md | Credits: a lead sentence, a list of linked projects and a note on the licence of adapted content | `credits · credits-licence-note` |
 | 38 | repositorio/exemplo-01.md | Plain `# Project name` title and a comment saying what to replace | `hero · title-only`; header comments of `templates/README.full-tasks.md` |
 | 39 | repositorio/exemplo-01.md | Five unlinked for-the-badge badges: repo size, language count, forks, open issues, open pull requests | `badges · repo-stats`; `docs/BADGE-CATALOG.md`, "Repository badges" |
 | 40 | repositorio/exemplo-01.md | Project image as `<img src alt>` | `demo · html-image` |
 | 41 | repositorio/exemplo-01.md | Blockquote introduction of two or three lines | `about · blockquote-intro` |
-| 42 | repositorio/exemplo-01.md | "Adjustments and improvements" task checklist with a lead sentence, no issue links | `roadmap · task-checklist`; `templates/README.full-tasks.md`. Rule 11 of `blocks/INDEX.md` lets the lead sentence and the unlinked tasks stay |
+| 42 | repositorio/exemplo-01.md | "Adjustments and improvements" task checklist with a lead sentence, no issue links | `roadmap · task-checklist`; `templates/README.full-tasks.md`. Override 9 of `blocks/INDEX.md` lets the lead sentence and the unlinked tasks stay |
 | 43 | repositorio/exemplo-01.md | "Prerequisites" list: runtime, operating system, documentation read | `quickstart · per-os-install` |
 | 44 | repositorio/exemplo-01.md | "Installing" with separate Linux and macOS (`bash`) and Windows (`powershell`) code blocks | `quickstart · per-os-install` |
 | 45 | repositorio/exemplo-01.md | "Using" with a usage code block and a line asking for run commands, examples and an options reference | `quickstart · per-os-install`; `templates/README.full-tasks.md` (the line is the `{{usage_notes}}` slot) |
@@ -65,20 +65,20 @@ Full-track blocks and variants are used with `templates/README.full.md`, `templa
 | 47 | repositorio/exemplo-01.md | Contributors as an HTML table of avatars from `github.com/<login>.png` with names in `<sub><b>` | `credits · avatar-table` |
 | 48 | repositorio/exemplo-01.md | "Be one of the contributors" with a link to CONTRIBUTING.md | `contributing · invitation`, which defines its own `[contributing]` link |
 | 49 | repositorio/exemplo-01.md | License line naming the licence and linking the file (`LICENSE.md` in the source) | License section of `templates/README.full-tasks.md`, linking the `{{license_file}}` slot |
-| 50 | repositorio/exemplo-01.md | Emoji at the start of section headings | `templates/README.full-tasks.md`, `quickstart · per-os-install` and the profile variants; kept only when the user asks (rule 11 of `blocks/INDEX.md`) |
+| 50 | repositorio/exemplo-01.md | Emoji at the start of section headings | `templates/README.full-tasks.md`, `quickstart · per-os-install` and the profile variants; kept only when the user asks (override 9 of `blocks/INDEX.md`) |
 | 51 | perfil/exemplo-01.md | Illustration floated right, `<img align="right" width="400">` | `profile · illustration-intro`. The illustration is a file committed to the profile repository; the source hotlinks a file from another account's repository, which no allow-list host covers |
 | 52 | perfil/exemplo-01.md | `<p align="left">` paragraphs: introduction, languages, tools, contact prompt, with emoji | `profile · illustration-intro` |
 | 53 | perfil/exemplo-01.md | Linked flat-square contact badges in HTML: Gmail, LinkedIn, WhatsApp, Facebook, Instagram | `profile · contact-badges-html` (all five); `templates/profile-styles/style-01.md`; `docs/BADGE-CATALOG.md`, "Profile contact badges" |
 | 54 | perfil/exemplo-02.md | Introduction written as JavaScript classes in a `js` code block | `profile · code-intro` |
 | 55 | perfil/exemplo-03.md | Stats card floated right, with custom title, text, icon and background colours | `profile · stats-beside-intro`. Host changed from the source's public github-readme-stats instance, which was paused (HTTP 503, DEPLOYMENT_PAUSED) on 2026-12-03, to `github-stats-extended.vercel.app`; parameters unchanged |
 | 56 | perfil/exemplo-03.md | `### Hello, my name is` heading, static "Overview" badge, `<p>` line on work and stack | `profile · stats-beside-intro`; `docs/BADGE-CATALOG.md`, "Repository badges" (static label and message) |
-| 57 | perfil/exemplo-04.md | Work experience, three jobs: organisation logo from `github.com/<org>.png` floated left, role, company and type, technologies, featured projects; a LinkedIn closing line | `profile · work-experience`; `templates/profile-styles/style-04.md` with three entries |
+| 57 | perfil/exemplo-04.md | Work experience, three jobs: organisation logo from `github.com/<org>.png` floated left, role, company and type, technologies, featured projects; a LinkedIn closing line | `profile · work-experience`; `templates/profile-styles/style-04.md` with three entries; `templates/PROFILE.full.md` shows one |
 | 58 | perfil/exemplo-05.md | Greeting heading with emoji, introduction, 🔭 project line, 💬 contact line, `---` | `profile · greeting-emoji` |
-| 59 | perfil/exemplo-05.md | Twelve skill icons: `<code><img height="32">` from github/explore at a pinned commit, then a `---` rule | `profile · skill-icons` (ends with the rule); `templates/profile-styles/style-05.md` with 12 icons; `docs/BADGE-CATALOG.md`, "Skill icon topics". Fixed images, not counted as live widgets (rules 5 and 9 of `blocks/INDEX.md`) |
+| 59 | perfil/exemplo-05.md | Twelve skill icons: `<code><img height="32">` from github/explore at a pinned commit, then a `---` rule | `profile · skill-icons` (ends with the rule); `templates/profile-styles/style-05.md` with 12 icons (`templates/PROFILE.full.md` shows two); `docs/BADGE-CATALOG.md`, "Skill icon topics". Fixed images, not counted as live widgets (overrides 3 and 12 of `blocks/INDEX.md`) |
 | 60 | perfil/exemplo-05.md | "GitHub Stats" section with an unlinked stats card | `templates/profile-styles/style-05.md` and `templates/PROFILE.full.md`: `![GitHub Stats][stats-card]` under `stats-cards · stats-card`. Host changed from the paused github-readme-stats public instance to `github-stats-extended.vercel.app` |
 | 61 | perfil/exemplo-06.md | Visitor counter image at the top (komarev.com) | `stats-cards · visitor-counter` |
 | 62 | perfil/exemplo-06.md | "About me" bullets that start with emoji | `profile · about-bullets` |
-| 63 | perfil/exemplo-06.md | Skills as 22 flat dark-grey badges in four bold-labelled groups | `profile · skill-badges-grouped`; `templates/profile-styles/style-06.md` with the four groups and 22 badges; `docs/BADGE-CATALOG.md`, "Profile skill badges" |
+| 63 | perfil/exemplo-06.md | Skills as 22 flat dark-grey badges in four bold-labelled groups | `profile · skill-badges-grouped`; `templates/profile-styles/style-06.md` with the four groups and 22 badges (`templates/PROFILE.full.md` shows two groups with three); `docs/BADGE-CATALOG.md`, "Profile skill badges" |
 | 64 | perfil/exemplo-06.md | Stats card with the dracula theme in `<a><img height="180"></a>` | `stats-cards · stats-card-html`; `templates/profile-styles/style-06.md` with `theme=dracula`. Host changed from the paused github-readme-stats public instance to `github-stats-extended.vercel.app` |
 | 65 | perfil/exemplo-06.md | "Where to find me": LinkedIn and email badges and a social-style followers badge | `profile · contact-badges`; `docs/BADGE-CATALOG.md`, "Profile contact badges" |
 | 66 | perfil/exemplo-07.md | Table of three cards side by side: stats, top languages, streak | `stats-cards · dashboard-table`. Stats and top-language cards moved from the paused github-readme-stats public instance to `github-stats-extended.vercel.app`; the streak card keeps `streak-stats.demolab.com` |
@@ -118,7 +118,7 @@ Full-track blocks and variants are used with `templates/README.full.md`, `templa
 | --- | --- |
 | othneildrew `README.md` and `BLANK_README.md`: anchor, shields, logo header, table of contents, About, Built With, Getting Started, Usage, Roadmap, Contributing with top contributors, License, Contact, Acknowledgments, back-to-top links | `templates/README.full.md` |
 | iuricode `repositorio/exemplo-01.md`: title, statistics badges, image, intro, task list, Prerequisites, Installing, Using, Contributing, Collaborators, Be one of the contributors, License | `templates/README.full-tasks.md` |
-| iuricode `README.md`: centered header with tagline, badges and nav row, What you find here, How to use, TIP, template tables, single-template guide, structure tree, Contributing, License, Credits | No template of its own: `hero · centered-title-nav`, `badges · community`, `contents` (folder table, how to use, link table, link guide), `callouts · tip`, `architecture · annotated-tree`, Contributing and License as in rows 35 and 36, and `credits · credits-licence-note`, placed by rule 6 of `blocks/INDEX.md` |
+| iuricode `README.md`: centered header with tagline, badges and nav row, What you find here, How to use, TIP, template tables, single-template guide, structure tree, Contributing, License, Credits | No template file: the collection layout, override 5 of `blocks/INDEX.md`, gives the order: `hero · centered-title-nav` with `badges · community`, `contents · folder-table`, `contents · how-to-use` as the quickstart hook, `callouts · tip`, `contents · link-table` and `· link-guide`, `architecture · annotated-tree`, `contributing · contributions-welcome`, the License section of `templates/README.full-tasks.md`, `credits · credits-licence-note` |
 | iuricode `perfil/exemplo-01.md` to `exemplo-07.md` | `templates/profile-styles/style-01.md` to `style-07.md`, one per style; `templates/PROFILE.full.md` to pick from |
 
 ## Wording
@@ -126,8 +126,20 @@ Full-track blocks and variants are used with `templates/README.full.md`, `templa
 Section text is written in the kit's wording rules. Example content in the sources (sample companies, sample badges, sample people) is
 replaced by slots; settings such as colours and card themes stay as in the source. Sentences with exclamation marks and promotional
 lines, such as the requests to star the project, are left out; the structure around them is kept. iuricode's Portuguese text is
-translated. Where the source and a kit rule differ, the full track keeps the source's form under an exception stated in
-`blocks/INDEX.md` (rules 3, 5, 6, 9, 11 and 12 and the catalog rows). "Added by the kit" marks content the source does not have.
+translated. Where the source and a kit rule differ, the full track keeps the source's form under one of the Legacy Compatibility Overrides
+in `blocks/INDEX.md`. "Added by the kit" marks content the source does not have.
+
+## Known differences from the sources
+
+Each pattern above is present with the same kind of component, the same information and the same data service. These details differ:
+
+- othneildrew's `BLANK_README.md` shows the names to search and replace (`github_username`, `repo_name`, ...) in the About text; the kit lists its slots in a `slot:` comment on line 3 of `templates/README.full.md`.
+- In othneildrew's `BLANK_README.md` the back-to-top link of Contributing sits before "Top contributors"; `templates/README.full.md` puts it after the contributor image, at the end of the section, as othneildrew's `README.md` does.
+- The License line of `templates/README.full.md` names the licence file without a link, as othneildrew's does; `templates/README.full-tasks.md` and the core template link it.
+- The stats and top-language cards link to GitHub-Stats-Extended, the project whose instance now serves the images, not to anuraghazra/github-readme-stats.
+- No filled example exists for the full track; the composed examples in `examples/` are lean.
+- In the collection layout the License section comes from `templates/README.full-tasks.md`: its sentence follows `repositorio/exemplo-01.md` ("This project is under the ... license. See the LICENSE file ..."), not the wording of iuricode's `README.md` ("Distributed under the MIT license. See `LICENSE.md` ..."), and its link text is "LICENSE" whatever the file is called.
+- The collection layout has no template file; its order is written out in override 5 of `blocks/INDEX.md`.
 
 [othneil]: https://github.com/othneildrew/Best-README-Template
 [iuri]: https://github.com/iuricode/readme-template

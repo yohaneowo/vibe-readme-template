@@ -1,6 +1,6 @@
 <!-- style-06.md · full profile, iuricode/readme-template perfil/exemplo-06.md: visitor counter, about me, grouped skill badges, stats card and contact badges. Built from blocks/profile.md and blocks/stats-cards.md. -->
 <!-- Copy to README.md in the root of a public repository named after your GitHub user name: GitHub shows that file on your profile page. Fill every double-brace slot; delete every "slot:" comment. -->
-<!-- Caps: blocks/INDEX.md, rule 9, full profile (checked by reading). 25 badges (22 skills, 3 contact), 2 live widgets. -->
+<!-- Caps: blocks/INDEX.md, override 12, full profile (checked by reading). 25 badges (22 skills, 3 contact), 2 live widgets. -->
 
 <!-- block:stats-cards · visitor counter -->
 ![Profile visitor count][visitor-count]

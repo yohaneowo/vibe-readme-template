@@ -187,7 +187,7 @@ Full profile. Repeat the entry from the logo line to `<br/>` per job. Logos are 
 ---
 ````
 
-Full profile. Keep the emoji only when the user asked for emoji headings.
+Full profile. Emoji: blocks/INDEX.md, override 9.
 
 ## variant: skill-icons
 
@@ -203,7 +203,7 @@ Full profile. Keep the emoji only when the user asked for emoji headings.
 ````
 
 Full profile. Topic names are in docs/BADGE-CATALOG.md, "Skill icon topics". One line per skill; the source has 12.
-The icons are fixed images at a pinned commit, not live widgets (blocks/INDEX.md rule 9). The rule closes the section.
+The icons are fixed images at a pinned commit, not live widgets (blocks/INDEX.md, override 3). The rule closes the section.
 
 ## variant: about-bullets
 

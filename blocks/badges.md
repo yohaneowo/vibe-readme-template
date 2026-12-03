@@ -70,9 +70,9 @@ Delete the `version-badge` and `version-url` definitions from the core reference
 [linkedin-url]: https://linkedin.com/in/{{linkedin_username}}
 ````
 
-Full track only: six badges, and forks, stars and LinkedIn are not health facts. Goes above the hero.
+Full track; badge classes and caps: blocks/INDEX.md, overrides 1 and 2. Goes above the hero.
 Delete the core `ci-badge`, `version-badge` and `license-badge` definitions that are no longer used.
-LinkedIn is a contact badge: its URL points at the owner's profile, not at the repository (agent/COMPOSE.md rule 16).
+Five status badges and one social or contact badge, LinkedIn, which links the owner's profile.
 
 ## variant: repo-stats
 
@@ -91,7 +91,7 @@ LinkedIn is a contact badge: its URL points at the owner's profile, not at the r
 [open-prs-badge]: https://img.shields.io/github/issues-pr/{{owner}}/{{repo}}?style=for-the-badge
 ````
 
-Full track only: five badges, shown as images without links. Goes under the title.
+Full track (blocks/INDEX.md, override 2). Five status badges, shown as images without links. Goes under the title.
 
 ## variant: community
 
@@ -112,6 +112,6 @@ Full track only: five badges, shown as images without links. Goes under the titl
 [contributing]: CONTRIBUTING.md
 ````
 
-Full track only (stars, forks and a static badge). One `badge_color` hex value, without `#`, for the whole row.
+Full track (blocks/INDEX.md, override 2). One `badge_color` hex value, without `#`, for the whole row.
 The PRs-welcome badge links CONTRIBUTING.md: use it only when that file exists. In the source the row sits inside
 the centered header, between the tagline and the nav row: `hero · centered title and nav row`.

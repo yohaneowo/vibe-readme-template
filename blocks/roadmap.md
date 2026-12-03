@@ -33,4 +33,4 @@ The project is still under development and the next updates will focus on the fo
 ````
 
 Tasks come from issues, milestones or a roadmap file in the repository; the source has no issue links here.
-The lead sentence stays as written (blocks/INDEX.md rule 11).
+Lead sentence and links: blocks/INDEX.md, override 9.

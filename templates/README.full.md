@@ -1,5 +1,5 @@
 <!-- README.full.md v0.2 · project track, full layout: the section set of othneildrew/Best-README-Template. Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each block you use; delete a section together with its marker and its back-to-top line. -->
-<!-- Full-track caps, mirrored from blocks/INDEX.md (the normative source): 6 status badges · 12 built-with badges · 1 hero image · 10 non-hook blocks · 300 lines after assembly. -->
+<!-- Full-track caps, mirrored from blocks/INDEX.md, override 1 (the normative source): 6 status badges · 12 built-with badges · 5 social or contact badges · 1 hero image · 10 non-hook blocks · 300 lines after assembly. -->
 <!-- slot: search and replace these slots across the file first: {{owner}}, {{repo}}, {{repo_url}}, {{project_name}}, {{one_sentence}}, {{docs_url}}, {{linkedin_username}}, {{social_handle}}, {{contact_name}}, {{contact_email}}, {{license_name}}, {{license_file}}. -->
 
 <!-- block:back-to-top · readme-top anchor -->

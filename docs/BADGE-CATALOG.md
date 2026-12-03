@@ -17,13 +17,14 @@ github-readme-stats instance, which was paused when checked on 2026-12-03 (see [
 
 Replace `OWNER`, `REPO`, `USER` and `EMAIL` with your GitHub owner, repository, user name and the address you chose to publish.
 In a README composed with this kit, write the Markdown form as a reference link, `![Label][label-badge]` with `[label-badge]: URL`
-in the reference list at the bottom (rule 7 of [blocks/INDEX.md][index]); in raw HTML the URL stays inline in `src`, with `alt` text.
+in the reference list at the bottom (rule 6 of [blocks/INDEX.md][index]); in raw HTML the URL stays inline in `src`, with `alt` text.
 
 The badges are images rendered by Shields: [badges/shields][shields-project] on GitHub, [shields.io][shields] for more badge
 types and parameters. othneildrew's `BLANK_README.md` points to a larger list of ready-made badges: [inttter/md-badges][md-badges].
 
 Status badges go in the badge row and count against its cap. Technology badges go in a `built-with` block or a profile
-skills section, which have caps of their own. The caps are in [blocks/INDEX.md][index].
+skills section, and contact and social badges name the owner's account; on the full track each class has a cap of its own.
+The classes and caps are in [blocks/INDEX.md][index], override 2.
 
 > [!NOTE]
 > The source catalog leaves out `logo=` for Microsoft, AWS, Slack, LinkedIn and some other names because those icons were
@@ -352,7 +353,7 @@ Source: iuricode `badges-shields/readme.md`, section "Outros tipos de badges". S
 Source: iuricode `cards-status/readme.md`. Each example shows the code to copy and, under it, the card that code renders.
 Copy the code into your README and replace `iuricode` with your GitHub user name. Changes from the source: the host is
 `github-stats-extended.vercel.app` and each card links to [GitHub-Stats-Extended][gse-project], the project that serves it,
-instead of anuraghazra/github-readme-stats. These cards are live widgets (rule 5 of [blocks/INDEX.md][index]).
+instead of anuraghazra/github-readme-stats. These cards are live widgets (override 3 of [blocks/INDEX.md][index]).
 
 ### Stats card
 

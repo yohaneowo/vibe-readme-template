@@ -22,14 +22,23 @@ after(() => {
 });
 
 // Write README.md (and any extra files) into a new temporary directory, check it from there.
-function check(readme, extra = {}, args = []) {
+function check(readme, extra = {}) {
+  const dir = tempDir();
+  writeFileSync(join(dir, 'README.md'), readme);
+  for (const [name, content] of Object.entries(extra)) writeFileSync(join(dir, name), content);
+  const r = spawnSync(process.execPath, [CHECK, '--readme', 'README.md'], { cwd: dir, encoding: 'utf8' });
+  return { status: r.status, out: r.stdout, err: r.stderr };
+}
+
+// The same, with extra arguments before --readme, such as --track full.
+function checkWith(args, readme, extra = {}) {
   const dir = tempDir();
   writeFileSync(join(dir, 'README.md'), readme);
   for (const [name, content] of Object.entries(extra)) writeFileSync(join(dir, name), content);
   const r = spawnSync(process.execPath, [CHECK, ...args, '--readme', 'README.md'], { cwd: dir, encoding: 'utf8' });
   return { status: r.status, out: r.stdout, err: r.stderr };
 }
-const checkFull = (readme, extra = {}) => check(readme, extra, ['--track', 'full']);
+const checkFull = (readme, extra = {}) => checkWith(['--track', 'full'], readme, extra);
 
 test('the repository passes its own check', () => {
   const r = spawnSync(process.execPath, [CHECK], { encoding: 'utf8' });
@@ -230,7 +239,7 @@ test('the readme-top anchor is the one allowed id', () => {
 });
 
 test('an unknown track is rejected', () => {
-  const r = check('text\n', {}, ['--track', 'wide']);
+  const r = checkWith(['--track', 'wide'], 'text\n');
   assert.equal(r.status, 2);
   assert.match(r.err, /unknown track: wide/);
 });
@@ -475,7 +484,67 @@ test('a URL defined under two labels fails', () => {
 });
 
 test('a live-widget cap in the catalog that differs from the script fails', () => {
-  const r = checkRepoCopy({ 'blocks/INDEX.md': { from: '<= 4 live widgets (rule 5)', to: '<= 5 live widgets (rule 5)' } });
+  const r = checkRepoCopy({ 'blocks/INDEX.md': { from: '<= 4 live widgets (override 3)', to: '<= 5 live widgets (override 3)' } });
   assert.equal(r.status, 1);
   assert.match(r.out, /^blocks\/INDEX\.md:\d+: live widget cap is 5 here but 4 in scripts\/check\.mjs$/m);
+});
+
+// Badge classes on the full track (blocks/INDEX.md, override 2).
+
+const linkedin = '[![LinkedIn][linkedin-shield]][linkedin-url]';
+const linkedinDefs = '[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin\n[linkedin-url]: https://linkedin.com/in/someone\n';
+
+test('a LinkedIn badge is a social badge on the full track, next to six status badges', () => {
+  const r = checkFull([...range(6).map(badge), linkedin, '', linkedinDefs].join('\n'));
+  assert.equal(r.status, 0, r.out);
+});
+
+test('a LinkedIn badge still counts against the lean badge cap', () => {
+  const r = check([...range(4).map(badge), linkedin, '', linkedinDefs].join('\n'));
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^README\.md:5: 5 badges, cap is 4$/m);
+});
+
+test('a sixth social or contact badge fails the full track', () => {
+  const contact = (n) => `<a href="mailto:EMAIL" title="Mail ${n}">\n  <img src="https://img.shields.io/badge/-Mail${n}-red?style=flat-square" alt="Mail ${n}"/></a>`;
+  const r = checkFull(range(6).map(contact).join('\n') + '\n');
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^README\.md:12: 6 social or contact badges, cap is 5 \(full track\)$/m);
+});
+
+test('a followers badge and a badge linked to a GitHub user page are social badges', () => {
+  const lines = [
+    ...range(6).map(badge),
+    '![Followers](https://img.shields.io/github/followers/someone?label=follow&style=social)',
+    '[![GitHub](https://img.shields.io/badge/-GitHub-black)](https://github.com/someone)',
+  ];
+  const r = checkFull(lines.join('\n') + '\n');
+  assert.equal(r.status, 0, r.out);
+});
+
+test('a badge linked to a repository page stays a status badge', () => {
+  const lines = [...range(6).map(badge), '[![Stars](https://img.shields.io/github/stars/o/r)](https://github.com/o/r/stargazers)'];
+  const r = checkFull(lines.join('\n') + '\n');
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^README\.md:7: 7 status badges, cap is 6 \(full track\)$/m);
+});
+
+test('a social or contact cap in the catalog that differs from the script fails', () => {
+  const r = checkRepoCopy({ 'blocks/INDEX.md': { from: '5 social or contact badges, 10', to: '7 social or contact badges, 10' } });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^blocks\/INDEX\.md:\d+: full-track social or contact badge cap is 7 here but 5 in scripts\/check\.mjs$/m);
+});
+
+test('an id on a tag left open at the end of its line fails the lean track', () => {
+  const r = check('<img id="x" alt="x" src="shot.png"\n', { 'shot.png': '' });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^README\.md:1: disallowed HTML attribute \(style, class or id\)$/m);
+});
+
+test('the back-to-top anchor fails the lean track and passes the full track', () => {
+  const readme = '<a id="readme-top"></a>\n';
+  const lean = check(readme);
+  assert.equal(lean.status, 1);
+  assert.match(lean.out, /^README\.md:1: disallowed HTML attribute \(style, class or id\)$/m);
+  assert.equal(checkFull(readme).status, 0);
 });

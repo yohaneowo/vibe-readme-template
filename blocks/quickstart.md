@@ -132,7 +132,7 @@ Replaces everything from the core quickstart marker to the next heading.
    ```
 ````
 
-Full track. Replaces the `## Quickstart` heading and everything down to the next `##` heading. Five steps, as in the source.
+Full track. Replaces the `## Quickstart` heading and everything down to the next `##` heading. Caps: blocks/INDEX.md, override 10.
 Steps 1 (setup before cloning, such as an API key) and 4 (a setting in a config file, in that file's language) are optional:
 delete one the project does not need and renumber. Every command needs a source; `cd` follows from the clone command.
 
@@ -178,4 +178,4 @@ To use {{project_name}}, follow these steps:
 [guide]: {{guide_url}}
 ````
 
-Full track. Replaces the `## Quickstart` and `## Usage` sections. Keep the heading emoji only when the user asked for them.
+Full track. Replaces the `## Quickstart` and `## Usage` sections. Heading emoji: blocks/INDEX.md, override 9.

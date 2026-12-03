@@ -10,7 +10,7 @@
 ````
 
 The marker and the anchor line go first in the README. The link line goes at the end of each `##` section.
-`id="readme-top"` on this one `<a>` is the only `id` the kit allows. See docs/RENDERING.md for how GitHub renders it.
+`id` on this `<a>`: blocks/INDEX.md, override 7. See docs/RENDERING.md for how GitHub renders it.
 
 ## variant: readme-top-name
 

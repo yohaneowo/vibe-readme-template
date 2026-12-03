@@ -48,5 +48,5 @@ List directories that exist; give each one role in a few words.
 ```
 ````
 
-Full track. A folder tree with a comment per entry, as in iuricode's `README.md`; no stack line.
-Every entry exists in the repository. Its "include when" is the full-track one in blocks/INDEX.md.
+Full track. A folder tree with a comment per entry, as in iuricode's `README.md`.
+Every entry exists in the repository. Evidence and caps: blocks/INDEX.md, override 10.

@@ -1,7 +1,7 @@
 <!-- README.full-tasks.md v0.2 · project track, full layout: the section set of iuricode/readme-template, repositorio/exemplo-01.md. Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each block you use; delete a section together with its marker. -->
-<!-- Full-track caps, mirrored from blocks/INDEX.md (the normative source): 6 status badges · 12 built-with badges · 1 hero image · 10 non-hook blocks · 300 lines after assembly. -->
-<!-- slot: the emoji in headings stay only when the user asked for emoji headings; otherwise delete each emoji and the space after it. -->
-<!-- slot: replace {{owner}}/{{repo}} with your user name and repository name; the lead sentences stay as written (blocks/INDEX.md rule 11). -->
+<!-- Full-track caps, mirrored from blocks/INDEX.md, override 1 (the normative source): 6 status badges · 12 built-with badges · 5 social or contact badges · 1 hero image · 10 non-hook blocks · 300 lines after assembly. -->
+<!-- slot: heading emoji: blocks/INDEX.md, override 9; when it does not apply, delete each emoji and the space after it. -->
+<!-- slot: replace {{owner}}/{{repo}} with your user name and repository name; lead sentences: blocks/INDEX.md, override 9. -->
 
 <!-- block:hero · title only -->
 # {{project_name}}
