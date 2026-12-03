@@ -25,14 +25,14 @@ Paths sit inline because reference links do not work inside HTML attributes.
 
 ````markdown
 <!-- block:demo · grid -->
-| {{caption_1}} | {{caption_2}} |
-| --- | --- |
-| ![{{alt_1}}][demo-1] | ![{{alt_2}}][demo-2] |
+![{{alt_1}}][demo-1]
 
 <details>
 <summary>More screenshots</summary>
 
-![{{alt_3}}][demo-3]
+| {{caption_2}} | {{caption_3}} |
+| --- | --- |
+| ![{{alt_2}}][demo-2] | ![{{alt_3}}][demo-3] |
 
 </details>
 
@@ -41,7 +41,7 @@ Paths sit inline because reference links do not work inside HTML attributes.
 [demo-3]: {{image_path_3}}
 ````
 
-Two or three columns. Delete the `<details>` part when there are no further images.
+One image stays visible. The grid inside `<details>` holds up to three more, in two or three columns.
 
 ## variant: terminal-capture
 

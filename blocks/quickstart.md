@@ -17,7 +17,7 @@ Clone {{repo_url}}, run `{{run_command}}` and show me the output.
 ```
 ````
 
-Replaces the Quickstart section body of the core template.
+Replaces everything from the core quickstart marker to the next heading.
 
 ## variant: package-managers
 
@@ -38,9 +38,16 @@ Requires {{runtime_and_version}}.
 
 </details>
 <!-- slot: one <details> per extra package manager the repo documents. -->
+
+Paste this into Claude Code, Codex, Cursor or another coding agent:
+
+```text
+Clone {{repo_url}} and set it up. Read AGENTS.md first, then run the Quickstart
+in README.md and show me the output of `{{verify_command}}`.
+```
 ````
 
-Replaces the Quickstart section body of the core template; keep the agent prompt below it.
+Replaces everything from the core quickstart marker to the next heading.
 
 ## variant: docker
 
@@ -52,9 +59,15 @@ Requires Docker.
 docker run --rm {{image_name}}:{{image_tag}} {{run_args}}
 ```
 <!-- slot: image_name and image_tag come from the Dockerfile, compose file or registry workflow in the repo. -->
+
+Paste this into Claude Code, Codex, Cursor or another coding agent:
+
+```text
+Run `docker run --rm {{image_name}}:{{image_tag}} {{run_args}}` and show me the output.
+```
 ````
 
-Replaces the "Run it yourself" commands of the core template.
+Replaces everything from the core quickstart marker to the next heading.
 
 ## variant: mcp-config
 
@@ -77,4 +90,4 @@ Then ask your agent: "List the tools the {{server_name}} server provides."
 <!-- slot: command and args are copied from the repo's own MCP setup docs or manifest. -->
 ````
 
-Replaces the agent prompt of the core template.
+Replaces everything from the core quickstart marker to the next heading.

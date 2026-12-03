@@ -11,6 +11,7 @@
 <!-- slot: PyPI: version_badge_url = https://img.shields.io/pypi/v/NAME, version_url = https://pypi.org/project/NAME/ -->
 ````
 
+Replaces the core badges marker and the badge lines below it.
 Uses the reference definitions already in the core template.
 
 ## variant: app-service
@@ -25,6 +26,7 @@ Uses the reference definitions already in the core template.
 [release-url]: {{repo_url}}/releases/latest
 ````
 
+Replaces the core badges marker and the badge lines below it.
 Delete the `version-badge` and `version-url` definitions from the core reference list.
 
 ## variant: research
@@ -39,5 +41,6 @@ Delete the `version-badge` and `version-url` definitions from the core reference
 [doi-url]: https://doi.org/{{doi}}
 ````
 
+Replaces the core badges marker and the badge lines below it.
 Take the DOI from CITATION.cff or from the archive record linked in the repository.
 Delete the `version-badge` and `version-url` definitions from the core reference list.

@@ -27,5 +27,5 @@ Each source is the CI workflow or manifest that declares the value.
 | --- | --- | --- |
 | {{os_1}} | {{cell_1_1}} | {{cell_1_2}} |
 | {{os_2}} | {{cell_2_1}} | {{cell_2_2}} |
-<!-- slot: cells read "tested in CI" or "not tested", copied from the CI matrix. -->
+<!-- slot: cells read "configured in CI" or "not in CI", copied from the CI matrix. -->
 ````

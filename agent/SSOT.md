@@ -13,7 +13,7 @@ Each fact about a project has one home. This table says which file owns it.
 
 ## Rules
 
-1. One permitted overlap: the quickstart commands (3 at most) appear in both README.md and AGENTS.md.
+1. One permitted overlap: README.md may repeat quickstart commands from AGENTS.md, three at most. Nothing else is copied.
 2. Bridge rule: if CLAUDE.md exists, its first line is `@AGENTS.md` and the rest holds only Claude-specific additions.
    A CLAUDE.md that neither imports nor repeats AGENTS.md makes Claude Code skip AGENTS.md by default.
 3. Link, never copy: the README reaches the other files through its "Where things live" table.

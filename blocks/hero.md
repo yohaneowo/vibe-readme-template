@@ -11,7 +11,8 @@
 [Quickstart][quickstart] · [Docs][docs] · [Changelog][changelog] · [Report a bug][issues]
 ````
 
-Same as the core template. Replaces the core lines from the hero marker down to the nav links.
+Identical to the core template text, which is the default variant.
+Replaces everything from the hero marker through the nav-link row.
 
 ## variant: logo-light-dark
 
@@ -30,7 +31,7 @@ Same as the core template. Replaces the core lines from the hero marker down to 
 <!-- slot: both logo paths are relative to README.md and point at committed files. -->
 ````
 
-Replaces the core lines from the hero marker down to the nav links.
+Replaces everything from the hero marker through the nav-link row.
 Paths sit inline in `srcset` and `src` because reference links do not work inside HTML attributes.
 Without theme switching the reader sees the `<img>` file only; see docs/RENDERING.md.
 
@@ -48,4 +49,4 @@ Without theme switching the reader sees the `<img>` file only; see docs/RENDERIN
 <!-- slot: banner_alt describes the image, not the project. -->
 ````
 
-Replaces the core lines from the hero marker down to the nav links.
+Replaces everything from the hero marker through the nav-link row.

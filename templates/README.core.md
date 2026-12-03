@@ -1,17 +1,18 @@
-<!-- README.core.md v0.1 · project track. Fill every double-brace slot; delete every "slot:" comment; keep "block:" markers. -->
-<!-- Caps: 4 badges · 1 hero image · 3 optional blocks (blocks/INDEX.md) · 180 lines after assembly. -->
+<!-- README.core.md v0.2 · project track. Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each block you use; delete the markers of blocks you do not use. -->
+<!-- Caps, mirrored from blocks/INDEX.md (the normative source): 4 badges · 1 hero image · 3 optional blocks · 180 lines after assembly. -->
 
 <div align="center">
 
-<!-- block:hero · default is text-only. Use a blocks/hero.md variant only if a logo or banner file exists in the repo. -->
+<!-- block:hero · the core text is the default variant (text-only). A blocks/hero.md variant replaces everything from this marker through the nav-link row; use one only if a logo or banner file exists in the repo. -->
 # {{project_name}}
 
 **{{one_sentence}}**
 <!-- slot: one_sentence = what it is, who it is for, the one thing it does. No adjective you cannot measure. -->
 
 [Quickstart][quickstart] · [Docs][docs] · [Changelog][changelog] · [Report a bug][issues]
+<!-- slot: links. In the nav-link row, the "Where things live" table and the Contributing section, delete or re-point every link, table row, sentence and reference definition whose target file or URL does not exist. Contributing falls back to AGENTS.md; with neither file, delete that section. -->
 
-<!-- block:badges · max 4, one row. Each reports a live fact about this repo. Delete any you cannot back. -->
+<!-- block:badges · the core lines are the default variant. A blocks/badges.md variant replaces this marker and the badge lines. Max 4, one row. Each reports a live fact about this repo. Delete any you cannot back. -->
 [![CI][ci-badge]][ci-url]
 [![Version][version-badge]][version-url]
 [![License][license-badge]][license-url]
@@ -29,6 +30,7 @@
 
 ## Quickstart
 
+<!-- block:quickstart · the core text down to the next heading is the default variant. A blocks/quickstart.md variant replaces everything from this marker to the next heading. -->
 <!-- slot: runtime_and_version comes from the manifest or toolchain file, not from memory. -->
 Requires {{runtime_and_version}}.
 
@@ -48,7 +50,6 @@ You should see:
 
 **Or hand it to a coding agent**
 
-<!-- block:quickstart · swap in an MCP or CLI variant from blocks/quickstart.md only if the repo ships one. -->
 Paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
@@ -66,7 +67,7 @@ in README.md and show me the output of `{{verify_command}}`.
 
 More examples: [`examples/`][examples] · Full reference: [docs][docs]
 
-<!-- block:features · block:architecture · block:compat · block:callouts — optional, max 3, only if INDEX.md justifies. -->
+<!-- slot: chosen optional blocks (max 3) are inserted here, in this order: features, architecture, compat, callouts. Each inserted snippet brings its own block: marker. demo and credits keep their own positions. Delete this line afterwards. -->
 
 ## Status
 
@@ -75,7 +76,6 @@ More examples: [`examples/`][examples] · Full reference: [docs][docs]
 
 ## Where things live
 
-<!-- slot: delete every row whose target does not exist. Never link to a missing file. -->
 | You want to | Go to |
 | --- | --- |
 | Read the full documentation | [Docs][docs] |
@@ -88,13 +88,13 @@ More examples: [`examples/`][examples] · Full reference: [docs][docs]
 
 Issues and pull requests are welcome. Setup, tests and conventions are in [CONTRIBUTING.md][contributing].
 
-<!-- block:credits · optional. -->
+<!-- block:credits · optional. Not used? Delete this line. -->
 
 ## License
 
 [{{license_name}}][license-url] © {{copyright_holder}}
 
-<!-- Reference links: every URL in this file is declared once, here. -->
+<!-- Reference links: every Markdown link URL in this file is declared once, here. -->
 [quickstart]: #quickstart
 [docs]: {{docs_url}}
 [examples]: examples/

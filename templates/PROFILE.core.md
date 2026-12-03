@@ -1,5 +1,6 @@
-<!-- PROFILE.core.md v0.1 · profile track. Fill every double-brace slot; delete every "slot:" comment; keep "block:" markers. -->
-<!-- Caps: blocks/INDEX.md, rows "badges" and "profile". Project blocks do not go into a profile. -->
+<!-- PROFILE.core.md v0.2 · profile track. agent/COMPOSE.md covers the project track only; compose a profile with the profile rules in blocks/INDEX.md. -->
+<!-- Fill every double-brace slot; delete every "slot:" comment. Keep the "block:" marker of each section you keep; delete it with any section you delete. -->
+<!-- Caps: blocks/INDEX.md, rows "badges" and "profile", and global rule 8. Project blocks do not go into a profile. -->
 
 # {{display_name}}
 
