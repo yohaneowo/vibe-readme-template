@@ -1,13 +1,13 @@
 <div align="center">
 
-<!-- block:hero · default is text-only. Use a blocks/hero.md variant only if a logo or banner file exists in the repo. -->
+<!-- block:hero · the core text is the default variant (text-only). A blocks/hero.md variant replaces everything from this marker through the nav-link row; use one only if a logo or banner file exists in the repo. -->
 # vibe-readme-template
 
 **A README template, a catalog of optional blocks and a contract that tells a coding agent how to compose a README from facts in your repository.**
 
 [Quickstart][quickstart] · [Block catalog][catalog] · [Composer contract][compose] · [Report a bug][issues]
 
-<!-- block:badges · max 4, one row. Each reports a live fact about this repo. Delete any you cannot back. -->
+<!-- block:badges · the core lines are the default variant. A blocks/badges.md variant replaces this marker and the badge lines. Max 4, one row. Each reports a live fact about this repo. Delete any you cannot back. -->
 [![CI][ci-badge]][ci-url]
 [![License][license-badge]][license-url]
 
@@ -18,25 +18,27 @@
 - [`templates/README.core.md`][core]: a project README skeleton with double-brace slots, instruction comments and block markers.
 - [`blocks/INDEX.md`][catalog]: a catalog of 10 blocks, each with the evidence it needs and its caps; snippets sit in one file per block.
 - [`agent/COMPOSE.md`][compose]: a 45-line contract a coding agent follows to inspect a repository, list facts with sources, pick blocks and fill the template.
-- [`scripts/check.mjs`][check]: a Node script with no dependencies that fails on leftover slots, broken reference links, missing relative targets, more than 4 badges, more than 180 lines and listed words.
+- [`scripts/check.mjs`][check]: a Node script with no dependencies that fails on leftover slots, broken reference links, missing relative targets, more than 4 badges, more than 3 optional blocks, more than 180 lines and listed words.
 - [`templates/PROFILE.core.md`][profile-core] and [`blocks/profile.md`][profile-pack]: the same conventions for a GitHub profile README.
 
 ## Quickstart
 
+<!-- block:quickstart · the core text down to the next heading is the default variant. A blocks/quickstart.md variant replaces everything from this marker to the next heading. -->
 Requires Git, and Node.js to run the check. CI runs the check on Node.js 22.
 
 **Run it yourself**
 
+From the root of your own project, clone the kit next to it and copy the template to a new draft file:
+
 ```sh
-git clone https://github.com/yohaneowo/vibe-readme-template.git
-cp vibe-readme-template/templates/README.core.md README.md
+git clone https://github.com/yohaneowo/vibe-readme-template.git ../vibe-readme-template
+cp ../vibe-readme-template/templates/README.core.md README.draft.md
 ```
 
-Fill every double-brace slot from facts in your repository, delete every `slot:` comment, then run the check shown under Usage.
+Your existing README.md stays untouched. Fill every double-brace slot in README.draft.md from facts in your repository, delete every `slot:` comment, then check it as shown under Usage.
 
 **Or hand it to a coding agent**
 
-<!-- block:quickstart · swap in an MCP or CLI variant from blocks/quickstart.md only if the repo ships one. -->
 Replace `COMMIT` with a tag or commit SHA of this repository that you have read, then paste this into Claude Code, Codex, Cursor or another coding agent:
 
 ```text
@@ -48,14 +50,16 @@ Do not run any command until I allow it. Show me the FACTS list and the decision
 
 ## Usage
 
-Check a composed README. From a clone of this repository:
+Check the draft from your project directory. Replace README.md with it only after the check reports 0 failures:
 
 ```console
-$ node scripts/check.mjs --readme examples/cli-node/README.md
+$ node ../vibe-readme-template/scripts/check.mjs --readme README.draft.md
 check: 1 file read, 0 failures
+$ mv README.draft.md README.md
 ```
 
-Without arguments, the script also checks the templates, the catalog and every README in this repository.
+With no arguments, the script checks the kit it belongs to: the line caps of the two templates and the contract, the catalog and block files,
+CLAUDE.md, the root README.md and `examples/*/README.md`. Other README files in this repository are not read.
 Two composed examples, each with its FACTS list and decision table: [`examples/`][examples]
 
 <!-- block:callouts · preview -->
@@ -64,11 +68,11 @@ Two composed examples, each with its FACTS list and decision table: [`examples/`
 
 ## Known limitations
 
-- The centered hero and the light/dark images rely on `align`, `width` and `<source media>` handling that GitHub does not document. If GitHub drops them, the hero renders left-aligned and readers see a single image. Details are in [docs/RENDERING.md][rendering].
+- The centered hero relies on `align` and `width` surviving GitHub's sanitiser, and the HTML image snippets on relative paths in `src` and `srcset` being rewritten. GitHub documents neither. If `align` is dropped, the hero renders left-aligned. Light/dark `<picture>` switching is documented. Details are in [docs/RENDERING.md][rendering].
 - Rendering outside github.com, for example on package registries or in editors, is not tested.
 - The caps (4 badges, 3 optional blocks, 180 lines) are defaults chosen by judgement. `scripts/check.mjs` enforces them only for the files it reads.
 - An agent chooses blocks by reading prose conditions in the catalog. A person should read its decision table before accepting the README.
-- Quickstart commands appear in both README.md and AGENTS.md. The check does not compare the two copies, and it does not confirm that a command exists in a manifest.
+- A README may repeat up to three quickstart commands from AGENTS.md. The check does not compare such copies, and it does not confirm that a command exists in a manifest. This README repeats none: its commands are for adopting the kit, and AGENTS.md holds the commands for changing it.
 - Capturing command output means running the target repository's code; allow it only for code you trust. Load the kit by a pinned tag or commit, not a branch. The listed-word check covers English only.
 
 ## Status
@@ -104,7 +108,7 @@ Left out: the fork and pull request tutorial, a hand-written table of contents, 
 
 [MIT][license-url] © yohaneowo
 
-<!-- Reference links: every URL in this file is declared once, here. -->
+<!-- Reference links: every Markdown link URL in this file is declared once, here. -->
 [quickstart]: #quickstart
 [catalog]: blocks/INDEX.md
 [compose]: agent/COMPOSE.md
